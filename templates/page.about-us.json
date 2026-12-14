@@ -1,0 +1,130 @@
+{
+  "sections": {
+    "about": {
+      "type": "sporton-about",
+      "settings": {
+        "hero_image": "shopify://shop_images/DSC06620_2.jpg",
+        "hero_eyebrow": "Get to know us",
+        "hero_heading": "Who we are",
+        "intro_text": "",
+        "mission_eyebrow": "Our mission",
+        "mission_heading": "Help you show up for yourself",
+        "mission_text": "<p>For us, the best version of yourself is not a performance standard. It's the feeling you get when you have shown up for yourself today, in whatever form that takes.</p><p>Doing something positive brings a sense of relief. That can be the email you've put off, a call to a friend or a walk around the block.</p><p>Moving your body is one of the best ways we know to find that relief from stress. So we build Sporton around real people, real messages and events where people meet other people.</p>",
+        "mission_image_1": "shopify://shop_images/IMG_5324.heic",
+        "mission_image_2": "shopify://shop_images/DSC00224.jpg",
+        "vision_eyebrow": "Our vision",
+        "vision_heading": "Care at every moment",
+        "vision_text": "<p>We want you to feel that everything we do was made with care, for real people. There is no performance culture here, no hustle and nothing that makes you feel you're not enough.</p>",
+        "before_label": "Before",
+        "before_text": "You feel welcomed and curious.",
+        "during_label": "During",
+        "during_text": "You feel seen, because you belong here.",
+        "after_label": "After",
+        "after_text": "You feel better than when you arrived, in body and in mind. You showed up for yourself today.",
+        "vision_image_1": "shopify://shop_images/DSC00317_1bab87b0-d71b-45cd-a283-5139b7a67b10.jpg",
+        "vision_image_2": "shopify://shop_images/DSC00509.jpg",
+        "quote_eyebrow": "Our community",
+        "quote_text": "The ritual is the act of showing up. The community is built in what happens after.",
+        "quote_body": "<p>At our events, people arrive on their own and leave as part of something. The real moments come after the session: a talk after a mat class, a conversation on a run, a drink with people you just met.</p><p>Nobody competes and nobody performs. We share one belief: showing up for yourself is worth doing.</p>",
+        "quote_image": "shopify://shop_images/DSC06583.jpg",
+        "values_eyebrow": "What we believe",
+        "values_heading": "Our values",
+        "story_eyebrow": "Our story so far",
+        "story_heading": "Where we've been",
+        "cta_heading": "Tell us what you think",
+        "cta_text": "<p>We hope you talk about how our events felt, how the product fits and how the community made you feel.</p><p>We also want to hear what's off. If a post, an email or a product doesn't feel like us, tell us. Your feedback makes Sporton better.</p>",
+        "cta_button_1_label": "Write to us",
+        "cta_button_1_link": "shopify://pages/contact",
+        "cta_button_2_label": "Shop the collection",
+        "cta_button_2_link": "shopify://collections/all"
+      },
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "title": "Showing up",
+            "text": "We celebrate the act of showing up, not the result. Small wins count."
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "title": "Care",
+            "text": "Every product, post and event is made with real people in mind."
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "title": "Belonging",
+            "text": "Every body, every level and every pace belongs here."
+          }
+        },
+        "value_4": {
+          "type": "value",
+          "settings": {
+            "title": "Quiet self-love",
+            "text": "A Sporton person doesn't have it all figured out. They have decided that taking care of themselves is worth the effort."
+          }
+        },
+        "value_5": {
+          "type": "value",
+          "settings": {
+            "title": "Honest feedback",
+            "text": "If a post or an email feels off, tell us. We listen, and we act on it."
+          }
+        },
+        "milestone_1": {
+          "type": "milestone",
+          "settings": {
+            "image": "shopify://shop_images/sporton-beige-sport-bra-_-leggings.webp",
+            "date": "Early 2026",
+            "title": "Sporton launches",
+            "text": "Our first core lines arrive: Motion Core, Sculpt Performance and our first sports bras."
+          }
+        },
+        "milestone_2": {
+          "type": "milestone",
+          "settings": {
+            "image": "shopify://shop_images/DSC06620_2.jpg",
+            "date": "2026",
+            "title": "Moving together in Berlin",
+            "text": "We start hosting community sessions where people move together and stay to talk after."
+          }
+        },
+        "milestone_3": {
+          "type": "milestone",
+          "settings": {
+            "image": "shopify://shop_images/DSC00338_2703e79f-4545-4038-9644-35899cb2baec.jpg",
+            "date": "September 2026",
+            "title": "The CAICOS capsule",
+            "text": "Our first capsule for women and men, with seamless sets, all-in-ones and performance shorts."
+          }
+        },
+        "milestone_4": {
+          "type": "milestone",
+          "settings": {
+            "image": "shopify://shop_images/DSC00004.jpg",
+            "date": "Next",
+            "title": "Sporton in your studio",
+            "text": "We're starting to work with fitness studios, padel clubs and concept stores, so you find Sporton in the places where you already move."
+          }
+        }
+      },
+      "block_order": [
+        "value_1",
+        "value_2",
+        "value_3",
+        "value_4",
+        "value_5",
+        "milestone_1",
+        "milestone_2",
+        "milestone_3",
+        "milestone_4"
+      ]
+    }
+  },
+  "order": [
+    "about"
+  ]
+}
