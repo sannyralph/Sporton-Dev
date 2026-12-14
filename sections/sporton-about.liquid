@@ -1,0 +1,426 @@
+{%- comment -%}
+  Sporton About us page.
+  Built from the founder's answers (Sporton-answers.docx) and sporton/brand-positioning.md.
+  Text and photos can be changed in the theme editor. Values and milestones are blocks.
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign value_blocks = section.blocks | where: 'type', 'value'
+  assign milestone_blocks = section.blocks | where: 'type', 'milestone'
+-%}
+
+<div class="sp-about" id="SpAbout-{{ section.id }}">
+
+  {%- comment -%} 1. Hero {%- endcomment -%}
+  <section class="sp-about__hero" aria-labelledby="SpAboutTitle-{{ section.id }}">
+    {%- if s.hero_image != blank -%}
+      {{ s.hero_image | image_url: width: 2400 | image_tag:
+        class: 'sp-about__hero-img',
+        loading: 'eager',
+        fetchpriority: 'high',
+        sizes: '100vw',
+        widths: '750, 1100, 1500, 1800, 2400',
+        alt: s.hero_image.alt | default: s.hero_heading
+      }}
+    {%- endif -%}
+    <div class="sp-about__hero-overlay" aria-hidden="true"></div>
+    <div class="sp-about__hero-text sp-about__wrap">
+      {%- if s.hero_eyebrow != blank -%}<p class="sp-about__eyebrow sp-about__eyebrow--light">{{ s.hero_eyebrow | escape }}</p>{%- endif -%}
+      <h1 id="SpAboutTitle-{{ section.id }}" class="sp-about__hero-title">{{ s.hero_heading | escape }}</h1>
+    </div>
+  </section>
+
+  <nav class="sp-about__subnav" aria-label="About us sections">
+    <a href="#sp-mission">Mission</a>
+    <a href="#sp-vision">Vision</a>
+    <a href="#sp-community">Community</a>
+    <a href="#sp-values">Values</a>
+    <a href="#sp-story">Our story</a>
+  </nav>
+
+  {%- comment -%} 2. Intro {%- endcomment -%}
+  <section class="sp-about__intro sp-about__wrap">
+    <div class="sp-about__intro-text">{{ s.intro_text }}</div>
+  </section>
+
+  {%- comment -%} 3. Mission: text left, photos right {%- endcomment -%}
+  <section class="sp-about__split" id="sp-mission" aria-labelledby="sp-mission-title">
+    <div class="sp-about__wrap sp-about__split-grid">
+      <div class="sp-about__split-text">
+        <p class="sp-about__eyebrow">{{ s.mission_eyebrow | escape }}</p>
+        <h2 id="sp-mission-title" class="sp-about__h2">{{ s.mission_heading | escape }}</h2>
+        <div class="sp-about__rte">{{ s.mission_text }}</div>
+      </div>
+      <div class="sp-about__photos">
+        {%- if s.mission_image_1 != blank -%}
+          {{ s.mission_image_1 | image_url: width: 1400 | image_tag: class: 'sp-about__photo sp-about__photo--main', loading: 'lazy', sizes: '(min-width: 990px) 45vw, 90vw', widths: '600, 900, 1200, 1400' }}
+        {%- endif -%}
+        {%- if s.mission_image_2 != blank -%}
+          {{ s.mission_image_2 | image_url: width: 800 | image_tag: class: 'sp-about__photo sp-about__photo--inset', loading: 'lazy', sizes: '(min-width: 990px) 18vw, 40vw', widths: '300, 500, 800' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 4. Vision: photos left, text right {%- endcomment -%}
+  <section class="sp-about__split sp-about__split--reverse sp-about__band" id="sp-vision" aria-labelledby="sp-vision-title">
+    <div class="sp-about__wrap sp-about__split-grid">
+      <div class="sp-about__split-text">
+        <p class="sp-about__eyebrow">{{ s.vision_eyebrow | escape }}</p>
+        <h2 id="sp-vision-title" class="sp-about__h2">{{ s.vision_heading | escape }}</h2>
+        <div class="sp-about__rte">{{ s.vision_text }}</div>
+        <dl class="sp-about__moments">
+          <div><dt>{{ s.before_label | escape }}</dt><dd>{{ s.before_text | escape }}</dd></div>
+          <div><dt>{{ s.during_label | escape }}</dt><dd>{{ s.during_text | escape }}</dd></div>
+          <div><dt>{{ s.after_label | escape }}</dt><dd>{{ s.after_text | escape }}</dd></div>
+        </dl>
+      </div>
+      <div class="sp-about__photos">
+        {%- if s.vision_image_1 != blank -%}
+          {{ s.vision_image_1 | image_url: width: 1400 | image_tag: class: 'sp-about__photo sp-about__photo--main', loading: 'lazy', sizes: '(min-width: 990px) 45vw, 90vw', widths: '600, 900, 1200, 1400' }}
+        {%- endif -%}
+        {%- if s.vision_image_2 != blank -%}
+          {{ s.vision_image_2 | image_url: width: 800 | image_tag: class: 'sp-about__photo sp-about__photo--inset', loading: 'lazy', sizes: '(min-width: 990px) 18vw, 40vw', widths: '300, 500, 800' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} 5. Community quote {%- endcomment -%}
+  <section class="sp-about__quote" id="sp-community" aria-labelledby="sp-community-title">
+    <div class="sp-about__wrap sp-about__quote-grid">
+      <div>
+        <p class="sp-about__eyebrow" id="sp-community-title">{{ s.quote_eyebrow | escape }}</p>
+        <blockquote class="sp-about__quote-text">
+          <p>{{ s.quote_text | escape }}</p>
+        </blockquote>
+        <div class="sp-about__rte">{{ s.quote_body }}</div>
+      </div>
+      {%- if s.quote_image != blank -%}
+        {{ s.quote_image | image_url: width: 1200 | image_tag: class: 'sp-about__quote-img', loading: 'lazy', sizes: '(min-width: 990px) 35vw, 90vw', widths: '500, 800, 1200' }}
+      {%- endif -%}
+    </div>
+  </section>
+
+  {%- comment -%} 6. Values {%- endcomment -%}
+  {%- if value_blocks.size > 0 -%}
+    <section class="sp-about__values sp-about__wrap" id="sp-values" aria-labelledby="sp-values-title">
+      <p class="sp-about__eyebrow sp-about__center">{{ s.values_eyebrow | escape }}</p>
+      <h2 id="sp-values-title" class="sp-about__h2 sp-about__center">{{ s.values_heading | escape }}</h2>
+      <ul class="sp-about__values-grid" role="list">
+        {%- for block in value_blocks -%}
+          <li class="sp-about__value" {{ block.shopify_attributes }}>
+            <span class="sp-about__value-num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <h3 class="sp-about__h3">{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} 7. Story so far {%- endcomment -%}
+  {%- if milestone_blocks.size > 0 -%}
+    <section class="sp-about__story sp-about__band" id="sp-story" aria-labelledby="sp-story-title">
+      <div class="sp-about__wrap">
+        <p class="sp-about__eyebrow">{{ s.story_eyebrow | escape }}</p>
+        <h2 id="sp-story-title" class="sp-about__h2">{{ s.story_heading | escape }}</h2>
+      </div>
+      <ol class="sp-about__story-track" role="list">
+        {%- for block in milestone_blocks -%}
+          <li class="sp-about__milestone" {{ block.shopify_attributes }}>
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 900 | image_tag: class: 'sp-about__milestone-img', loading: 'lazy', sizes: '(min-width: 990px) 25vw, 75vw', widths: '400, 600, 900' }}
+            {%- endif -%}
+            <p class="sp-about__milestone-date">{{ block.settings.date | escape }}</p>
+            <h3 class="sp-about__h3">{{ block.settings.title | escape }}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} 8. Feedback and next step {%- endcomment -%}
+  <section class="sp-about__cta" aria-labelledby="sp-cta-title">
+    <div class="sp-about__wrap sp-about__center">
+      <h2 id="sp-cta-title" class="sp-about__h2 sp-about__h2--light">{{ s.cta_heading | escape }}</h2>
+      <div class="sp-about__cta-text">{{ s.cta_text }}</div>
+      <div class="sp-about__buttons">
+        {%- if s.cta_button_1_label != blank -%}
+          <a class="sp-about__btn sp-about__btn--light" href="{{ s.cta_button_1_link | default: '/pages/contact' }}">{{ s.cta_button_1_label | escape }}</a>
+        {%- endif -%}
+        {%- if s.cta_button_2_label != blank -%}
+          <a class="sp-about__btn sp-about__btn--outline" href="{{ s.cta_button_2_link | default: '/collections/all' }}">{{ s.cta_button_2_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% stylesheet %}
+  .sp-about {
+    --sp-ink: #111111;
+    --sp-muted: #555555;
+    --sp-band: #f7f7f7;
+    --sp-sand: #efe6dc;
+    --sp-head: 'Montserrat', var(--font-heading--family), Arial, sans-serif;
+    color: var(--sp-ink);
+    font-family: var(--font-body--family), Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .sp-about__wrap { width: min(100% - 40px, 1240px); margin-inline: auto; }
+  .sp-about__center { text-align: center; }
+
+  .sp-about__eyebrow {
+    margin: 0 0 12px;
+    font-family: var(--sp-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sp-muted);
+  }
+  .sp-about__eyebrow--light { color: #ffffff; }
+  .sp-about__h2 {
+    margin: 0 0 20px;
+    font-family: var(--sp-head);
+    font-size: clamp(28px, 3.6vw, 44px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .sp-about__h2--light { color: #ffffff; }
+  .sp-about__h3 {
+    margin: 0 0 8px;
+    font-family: var(--sp-head);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .sp-about__rte p { margin: 0 0 16px; color: #333333; }
+  .sp-about__rte p:last-child { margin-bottom: 0; }
+
+  /* Hero */
+  .sp-about__hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(420px, 70vh, 720px);
+    overflow: hidden;
+    background: #222222;
+  }
+  .sp-about__hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+  .sp-about__hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0.1) 60%); }
+  .sp-about__hero-text { position: relative; padding-block: clamp(40px, 7vw, 88px); }
+  .sp-about__hero-title {
+    margin: 0;
+    color: #ffffff;
+    font-family: var(--sp-head);
+    font-size: clamp(48px, 9vw, 120px);
+    font-weight: 700;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  /* Sub navigation */
+  .sp-about__subnav {
+    display: flex;
+    justify-content: center;
+    gap: 8px 28px;
+    flex-wrap: wrap;
+    padding: 12px 20px;
+    border-bottom: 1px solid #e5e5e5;
+  }
+  .sp-about__subnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--sp-ink);
+    font-family: var(--sp-head);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .sp-about__subnav a:hover, .sp-about__subnav a:focus-visible { text-decoration: underline; text-underline-offset: 6px; }
+
+  /* Intro */
+  .sp-about__intro { padding-block: clamp(56px, 8vw, 112px); text-align: center; }
+  .sp-about__intro-text { max-width: 860px; margin-inline: auto; }
+  .sp-about__intro-text p { margin: 0; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.4; font-weight: 500; }
+
+  /* Split sections */
+  .sp-about__split { padding-block: clamp(56px, 8vw, 112px); }
+  .sp-about__band { background: var(--sp-band); }
+  .sp-about__split-grid { display: grid; gap: 40px; align-items: center; }
+  .sp-about__split-text { max-width: 540px; }
+  .sp-about__photos { position: relative; padding-bottom: 12%; }
+  .sp-about__photo { display: block; width: 100%; height: auto; object-fit: cover; }
+  .sp-about__photo--main { aspect-ratio: 4 / 5; width: 82%; }
+  .sp-about__photo--inset { position: absolute; right: 0; bottom: 0; width: 40%; aspect-ratio: 3 / 4; border: 8px solid #ffffff; }
+  .sp-about__band .sp-about__photo--inset { border-color: var(--sp-band); }
+  @media (min-width: 990px) {
+    .sp-about__split-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+    .sp-about__split--reverse .sp-about__split-text { order: 2; }
+    .sp-about__split--reverse .sp-about__photos { order: 1; }
+  }
+
+  .sp-about__moments { margin: 28px 0 0; display: grid; gap: 16px; }
+  .sp-about__moments > div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding-top: 16px; border-top: 1px solid #dddddd; }
+  .sp-about__moments dt { font-family: var(--sp-head); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .sp-about__moments dd { margin: 0; color: #333333; }
+
+  /* Quote */
+  .sp-about__quote { background: var(--sp-sand); padding-block: clamp(56px, 8vw, 112px); }
+  .sp-about__quote-grid { display: grid; gap: 40px; align-items: center; }
+  .sp-about__quote-text { margin: 0 0 24px; }
+  .sp-about__quote-text p {
+    margin: 0;
+    font-family: var(--sp-head);
+    font-size: clamp(26px, 3.6vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+  .sp-about__quote-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (min-width: 990px) { .sp-about__quote-grid { grid-template-columns: 1.4fr 1fr; gap: 80px; } }
+
+  /* Values */
+  .sp-about__values { padding-block: clamp(56px, 8vw, 112px); }
+  .sp-about__values-grid { display: grid; gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+  .sp-about__value { padding: 28px 24px; border: 1px solid #e5e5e5; }
+  .sp-about__value p { margin: 0; color: #333333; }
+  .sp-about__value-num { display: block; margin-bottom: 16px; font-family: var(--sp-head); font-size: 14px; font-weight: 700; color: var(--sp-muted); }
+  @media (min-width: 750px) { .sp-about__values-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .sp-about__values-grid { grid-template-columns: repeat(5, 1fr); } }
+
+  /* Story */
+  .sp-about__story { padding-block: clamp(56px, 8vw, 112px); }
+  .sp-about__story-track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(260px, 75%);
+    gap: 20px;
+    margin: 32px 0 0;
+    padding: 0 20px 12px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .sp-about__milestone { scroll-snap-align: start; }
+  .sp-about__milestone p { margin: 0; color: #333333; }
+  .sp-about__milestone-img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 16px; }
+  .sp-about__milestone-date { margin: 0 0 6px !important; font-family: var(--sp-head); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-muted) !important; }
+  @media (min-width: 990px) {
+    .sp-about__story-track { grid-auto-flow: row; grid-template-columns: repeat(4, 1fr); width: min(100% - 40px, 1240px); margin-inline: auto; padding: 0; overflow: visible; }
+  }
+
+  /* CTA */
+  .sp-about__cta { background: var(--sp-ink); color: #ffffff; padding-block: clamp(56px, 8vw, 112px); }
+  .sp-about__cta-text { max-width: 640px; margin: 0 auto 32px; }
+  .sp-about__cta-text p { margin: 0 0 12px; color: #e6e6e6; }
+  .sp-about__buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .sp-about__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 28px;
+    border-radius: 100px;
+    font-family: var(--sp-head);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .sp-about__btn--light { background: #ffffff; color: var(--sp-ink); border: 1px solid #ffffff; }
+  .sp-about__btn--light:hover { background: transparent; color: #ffffff; }
+  .sp-about__btn--outline { background: transparent; color: #ffffff; border: 1px solid #ffffff; }
+  .sp-about__btn--outline:hover { background: #ffffff; color: var(--sp-ink); }
+  .sp-about a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+  @media (prefers-reduced-motion: reduce) { .sp-about__btn { transition: none; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Sporton About us",
+  "tag": "div",
+  "class": "sp-about-section",
+  "settings": [
+    { "type": "header", "content": "Hero" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photo" },
+    { "type": "text", "id": "hero_eyebrow", "label": "Small heading", "default": "Get to know us" },
+    { "type": "text", "id": "hero_heading", "label": "Heading", "default": "Who we are" },
+    { "type": "header", "content": "Intro" },
+    { "type": "richtext", "id": "intro_text", "label": "Intro text" },
+    { "type": "header", "content": "Mission" },
+    { "type": "text", "id": "mission_eyebrow", "label": "Small heading", "default": "Our mission" },
+    { "type": "text", "id": "mission_heading", "label": "Heading" },
+    { "type": "richtext", "id": "mission_text", "label": "Text" },
+    { "type": "image_picker", "id": "mission_image_1", "label": "Large photo" },
+    { "type": "image_picker", "id": "mission_image_2", "label": "Small photo" },
+    { "type": "header", "content": "Vision" },
+    { "type": "text", "id": "vision_eyebrow", "label": "Small heading", "default": "Our vision" },
+    { "type": "text", "id": "vision_heading", "label": "Heading" },
+    { "type": "richtext", "id": "vision_text", "label": "Text" },
+    { "type": "text", "id": "before_label", "label": "Moment 1 label", "default": "Before" },
+    { "type": "text", "id": "before_text", "label": "Moment 1 text" },
+    { "type": "text", "id": "during_label", "label": "Moment 2 label", "default": "During" },
+    { "type": "text", "id": "during_text", "label": "Moment 2 text" },
+    { "type": "text", "id": "after_label", "label": "Moment 3 label", "default": "After" },
+    { "type": "text", "id": "after_text", "label": "Moment 3 text" },
+    { "type": "image_picker", "id": "vision_image_1", "label": "Large photo" },
+    { "type": "image_picker", "id": "vision_image_2", "label": "Small photo" },
+    { "type": "header", "content": "Community quote" },
+    { "type": "text", "id": "quote_eyebrow", "label": "Small heading", "default": "Our community" },
+    { "type": "textarea", "id": "quote_text", "label": "Quote" },
+    { "type": "richtext", "id": "quote_body", "label": "Text" },
+    { "type": "image_picker", "id": "quote_image", "label": "Photo" },
+    { "type": "header", "content": "Values" },
+    { "type": "text", "id": "values_eyebrow", "label": "Small heading", "default": "What we believe" },
+    { "type": "text", "id": "values_heading", "label": "Heading", "default": "Our values" },
+    { "type": "header", "content": "Story" },
+    { "type": "text", "id": "story_eyebrow", "label": "Small heading", "default": "Our story so far" },
+    { "type": "text", "id": "story_heading", "label": "Heading", "default": "Where we've been" },
+    { "type": "header", "content": "Closing" },
+    { "type": "text", "id": "cta_heading", "label": "Heading" },
+    { "type": "richtext", "id": "cta_text", "label": "Text" },
+    { "type": "text", "id": "cta_button_1_label", "label": "Button 1 label" },
+    { "type": "url", "id": "cta_button_1_link", "label": "Button 1 link" },
+    { "type": "text", "id": "cta_button_2_label", "label": "Button 2 label" },
+    { "type": "url", "id": "cta_button_2_link", "label": "Button 2 link" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "milestone",
+      "name": "Milestone",
+      "limit": 8,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "text", "id": "date", "label": "Date" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Sporton About us" }]
+}
+{% endschema %}
