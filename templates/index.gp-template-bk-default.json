@@ -11,11 +11,15 @@
   "order": [
     "hero_jVaWmY",
     "product_list_fa6P9H",
+    "custom_product_slider_UpWQra",
     "gp_shopify_original_section_600515861823881877",
     "gp_shopify_original_section_604253741578715823",
+    "dual_image_hero_FpkCJd",
     "custom_product_slider_bQz8QP",
     "gp_shopify_original_section_600648752440541771",
     "gp_shopify_original_section_600655086191903307",
+    "gender_shop_grid_jDnQKe",
+    "slideshow_EYhptE",
     "gp_shopify_original_section_600649024952861333",
     "gp_shopify_original_section_600773683643941733",
     "gp_shopify_original_global_section_612971586319811131-1",
@@ -24,474 +28,813 @@
     "gp_shopify_original_global_section_602851221115503244-3"
   ],
   "sections": {
-    "custom_product_slider_bQz8QP": {
-      "type": "custom-product-slider",
+    "custom_product_slider_UpWQra": {
       "name": "Product Slider",
       "settings": {
-        "heading": "New Arrivals",
+        "collection": "product-of-the-month",
+        "heading": "bestseller",
+        "products_to_show": 4,
+        "subheading": "Recommendations for you.",
+        "view_all_text": "View All"
+      },
+      "type": "custom-product-slider"
+    },
+    "custom_product_slider_bQz8QP": {
+      "name": "Product Slider",
+      "settings": {
+        "collection": "caicos-capsule",
+        "heading": "CAICOS Arrivals",
+        "products_to_show": 4,
         "subheading": "Discover the latest styles",
-        "view_all_text": "View All",
-        "collection": "best-sellers",
-        "products_to_show": 4
-      }
+        "view_all_text": "View All"
+      },
+      "type": "custom-product-slider"
+    },
+    "dual_image_hero_FpkCJd": {
+      "block_order": [
+        "image_eUh7fR",
+        "image_JdpAEx"
+      ],
+      "blocks": {
+        "image_JdpAEx": {
+          "settings": {
+            "image": "shopify://shop_images/men-performance-tank-top-black-sporton-2.jpg",
+            "link": "",
+            "show_content": false
+          },
+          "type": "image"
+        },
+        "image_eUh7fR": {
+          "settings": {
+            "image": "shopify://shop_images/all-in-one-jumpsuit-pink-sporton-active-sculpting-fit-3.jpg",
+            "link": "",
+            "show_content": true
+          },
+          "type": "image"
+        }
+      },
+      "name": "Dual image banner",
+      "settings": {
+        "button_label": "SHOP NOW",
+        "color_scheme": "",
+        "content_position": "left",
+        "heading": "ALL IN ONE SET",
+        "subheading": "New season. Same motivation."
+      },
+      "type": "dual-image-hero"
+    },
+    "gender_shop_grid_jDnQKe": {
+      "block_order": [
+        "category_card_tUgNzk",
+        "category_card_ADXKnK",
+        "category_card_Gt4nCm",
+        "category_card_N97FwN",
+        "category_card_kFfqVw",
+        "category_card_UT89mc",
+        "category_card_mLbfq7",
+        "category_card_9WDzTT"
+      ],
+      "blocks": {
+        "category_card_9WDzTT": {
+          "settings": {
+            "gender": "mens",
+            "image": "shopify://shop_images/men-performance-shorts-in-black-sporton-caicos-2.jpg",
+            "label": "HOODIE",
+            "link": "shopify://collections/men-in-caicos"
+          },
+          "type": "category_card"
+        },
+        "category_card_ADXKnK": {
+          "settings": {
+            "gender": "womens",
+            "image": "shopify://shop_images/performance-sport-shorts-caicos-seamless-shorts-by-sporton-2.jpg",
+            "label": "SHORTS",
+            "link": ""
+          },
+          "type": "category_card"
+        },
+        "category_card_Gt4nCm": {
+          "settings": {
+            "gender": "womens",
+            "image": "shopify://shop_images/all-in-one-jumpsuit-by-sporton-3.jpg",
+            "label": "ALL IN ONE",
+            "link": ""
+          },
+          "type": "category_card"
+        },
+        "category_card_N97FwN": {
+          "settings": {
+            "gender": "womens",
+            "image": "shopify://shop_images/DSC00308_fbeccf62-9f58-43cb-a3df-26df43e5fc7f.jpg",
+            "label": "PANTS & LEGGINGS",
+            "link": "shopify://collections/women-caicos"
+          },
+          "type": "category_card"
+        },
+        "category_card_UT89mc": {
+          "settings": {
+            "gender": "mens",
+            "image": "shopify://shop_images/men-performance-shorts-caicos-by-sporton-active-2.jpg",
+            "label": "SHORTS",
+            "link": "shopify://collections/men-in-caicos"
+          },
+          "type": "category_card"
+        },
+        "category_card_kFfqVw": {
+          "settings": {
+            "gender": "mens",
+            "image": "shopify://shop_images/men-performance-tank-top-gray-sporton-active-5.jpg",
+            "label": "T-SHIRTS & TANKS",
+            "link": "shopify://collections/men-in-caicos"
+          },
+          "type": "category_card"
+        },
+        "category_card_mLbfq7": {
+          "settings": {
+            "gender": "mens",
+            "image": "shopify://shop_images/men-performance-tank-top-black-sporton-2.jpg",
+            "label": "ALL IN ONE",
+            "link": "shopify://collections/men-in-caicos"
+          },
+          "type": "category_card"
+        },
+        "category_card_tUgNzk": {
+          "settings": {
+            "gender": "womens",
+            "image": "shopify://shop_images/caicos-seamless-sports-bra-with-white-logo-5.jpg",
+            "label": "TOPS & SPORT BRAS",
+            "link": "shopify://collections/women-caicos"
+          },
+          "type": "category_card"
+        }
+      },
+      "name": "Shop by gender",
+      "settings": {
+        "color_scheme": "",
+        "heading": "",
+        "mens_label": "MENS",
+        "womens_label": "WOMENS"
+      },
+      "type": "gender-shop-grid"
     },
     "gp_shopify_original_global_section_602851221115503244-3": {
-      "type": "gp-global-section-602851221115503244",
+      "disabled": true,
       "settings": {
-        "section_preload": "false",
         "checksum": "",
-        "ggOfNoCt_Oo_text": "<br>About sporton",
-        "ggqDNlegQVG_text": "Sporton was founded strictly to bring positive value to the world, regardless of what that might look or feel like for each individual, whether it is physically, mentally, or emotionally. ",
+        "gg-jtPmhZWu_alt_1978768214": "Alt Image",
+        "gg-jtPmhZWu_srcSet_desktop_src_-1230520492": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/Payments_10.png",
+        "gg-jtPmhZWu_title_-2124750075": "Image Title",
+        "gg2SJB2FT9j_text_-806750158": "<a href=\"$locationOrigin/pages/shipping-policy\"><u>Shipping</u></a>",
+        "gg6AR3WOPAx_text": "Copyright © 2026 <strong>Designed &amp; Built by Sanni, </strong>All Rights Reserved.",
         "gg79jzxBDBY_text": "Product",
-        "ggGPiX_CIl__text_197251317": "<a href=\"$locationOrigin/collections/all-product\"><u>Shop all</u></a> ",
-        "gganOxaMGOq_text": "About  ",
-        "ggOI62S6cgB_text": "Delivary &amp; Returns",
+        "gg8MAPdxPe4_text_-929780244": "<a href=\"https://sporton.store/pages/Affiliates\"><u>Affiliates</u></a>",
         "gg9piXg5rBN_text": "Legal  ",
+        "ggDWpsklcVt_alt_1978768214": "Alt Image",
+        "ggDWpsklcVt_srcSet_desktop_src_-1438838089": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/tiktok.png",
+        "ggDWpsklcVt_title_-2124750075": "Image Title",
+        "ggEhEqvYlwF_text_401031638": "<a href=\"$locationOriginpages/return-and-refund-policy\"><u>Returns</u></a>",
+        "ggGPiX_CIl__text_197251317": "<a href=\"$locationOrigin/collections/all-product\"><u>Shop all</u></a> ",
+        "ggJDJsGjCrZ_text_1928505081": "<a href=\"$locationOrigin/pages/privacy-policy\"><u>Privacy Policy</u></a>",
+        "ggOI62S6cgB_text": "Delivary &amp; Returns",
+        "ggOfNoCt_Oo_text": "<br>About sporton",
+        "ggYHeBLDPNE_alt_1978768214": "Alt Image",
+        "ggYHeBLDPNE_srcSet_desktop_src_1715284895": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/social.png",
+        "ggYHeBLDPNE_title_-2124750075": "Image Title",
+        "gganOxaMGOq_text": "About  ",
+        "ggjaMurHQIW_text_418933088": "<a href=\"https://sporton.store/pages/contact\"><u>Contact </u></a>",
+        "ggqDNlegQVG_text": "Sporton was founded strictly to bring positive value to the world, regardless of what that might look or feel like for each individual, whether it is physically, mentally, or emotionally. ",
         "ggqDeC2uR1k_text": "Gift someone you love ",
-        "gg6AR3WOPAx_text": "Copyright © 2026 <strong>Designed &amp; Built by Sanni, </strong>All Rights Reserved."
-      }
+        "ggqI4JUJ3Xn_alt_1978768214": "Alt Image",
+        "ggqI4JUJ3Xn_srcSet_desktop_src_59719352": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/twitter_bb0b51e5-06fd-4795-90c4-8466ffc2e063.png",
+        "ggqI4JUJ3Xn_title_-2124750075": "Image Title",
+        "gguj75VIlAU_text_1517213946": "<a href=\"$locationOrigin/pages/terms-of-service\"><u>Terms + Conditions </u></a>",
+        "section_preload": "false"
+      },
+      "type": "gp-global-section-602851221115503244"
     },
     "gp_shopify_original_global_section_602852479155045298-2": {
-      "type": "gp-global-section-602852479155045298",
       "settings": {
-        "section_preload": "false",
         "checksum": "",
-        "gg48Z5psBRB_text": "FAQs",
         "gg1SJCz10Ou_childItem_0": "What makes Sporton activewear different from other brands?",
         "gg1SJCz10Ou_childItem_1": "How can I find the right size for me?",
-        "ggnMu1C_QXS_text": "At Sporton, we spent over two years researching, testing, and perfecting our fabrics to deliver unmatched comfort, performance, and durability. Our products are designed to support you at every stage of your fitness journey—no matter your goal, body type, or activity level.",
-        "ggcFCEbWrDt_text": "Every Sporton product page includes a detailed size chart and helpful fit notes. We also show the height and size of our models, so you can get a clearer visual idea of how each item fits on different body types. If you’re between sizes, we suggest sizing up for a roomier fit, or you can always reach out to our customer support for personalized sizing advice.",
+        "gg48Z5psBRB_text": "FAQs",
+        "gg5QNAHFh7P_text": "Joining our affiliate program is easy—and we’d love to have you! Simply visit our [Affiliate Program page] and fill out the quick application form. Once accepted, you’ll get your unique referral link, early access to launches, and special perks for sharing Sporton with your audience.",
         "gg8u6UFRdg8_childItem_0": "Where do you ship, and how long does delivery take?",
         "gg8u6UFRdg8_childItem_1": "What is your return and exchange policy?",
-        "ggykZp3qqwF_text": "<p>We currently ship nationwide and across Europe, with plans to expand even further!</p><ul>\n<li>\n<strong>Germany:</strong> Orders are delivered next day, and for customers in Berlin/Sporton's close friends, same day delivery may be available. (orders before 1pm)</li>\n<li>\n<strong>Other European Countries:</strong> Delivery typically takes 2–3 business days.</li>\n<li>\n<strong>International Orders:</strong> Shipping takes around 7 business days, depending on location.<br>Standard and express options are available at checkout, and you’ll receive a tracking link as soon as your order ships.</li>\n</ul>",
-        "ggzHGApmpcf_text": "We accept returns and exchanges within 30 days of delivery as long as items are unworn and with original tags attached. To initiate a return or exchange, simply visit our [Returns Portal] or contact us at <a href=\"mailto:support@sporton.com\" target=\"_blank\">support@sporton.</a>store",
-        "gguWVpth1AF_childItem_0": "Is Sporton quality really that special?",
-        "gguWVpth1AF_childItem_1": "Are your fabrics and materials sustainable?",
-        "ggSCho9ygMj_text": "Absolutely! We spent over two years sourcing and pressure-testing dozens of fabric blends and trims. We’re so confident in our quality that we offer a satisfaction guarantee: if you’re not impressed, let us know and we’ll make it right.",
         "gg9aiWnsHl8_text": "Sustainability is a priority at Sporton. Our collection features eco-friendly fabrics selected for performance and minimal impact, and we continuously seek ways to increase our use of recycled and responsible materials.",
         "ggEfdcB0Zi-_childItem_0": "How can I join the affiliate program and sporton community?",
         "ggEfdcB0Zi-_childItem_1": "When is the next fitness event?",
-        "gg5QNAHFh7P_text": "Joining our affiliate program is easy—and we’d love to have you! Simply visit our [Affiliate Program page] and fill out the quick application form. Once accepted, you’ll get your unique referral link, early access to launches, and special perks for sharing Sporton with your audience.",
-        "ggEnbKPONwB_text": "Stay in the loop by signing up for our newsletter! You’ll be the first to get invited to our upcoming fitness events, as well as enjoy first looks at new collections and exclusive sneak peeks, just for members of our community. Don’t miss out—subscribe today!"
-      }
+        "ggEnbKPONwB_text": "Stay in the loop by signing up for our newsletter! You’ll be the first to get invited to our upcoming fitness events, as well as enjoy first looks at new collections and exclusive sneak peeks, just for members of our community. Don’t miss out—subscribe today!",
+        "ggSCho9ygMj_text": "Absolutely! We spent over two years sourcing and pressure-testing dozens of fabric blends and trims. We’re so confident in our quality that we offer a satisfaction guarantee: if you’re not impressed, let us know and we’ll make it right.",
+        "ggcFCEbWrDt_text": "Every Sporton product page includes a detailed size chart and helpful fit notes. We also show the height and size of our models, so you can get a clearer visual idea of how each item fits on different body types. If you’re between sizes, we suggest sizing up for a roomier fit, or you can always reach out to our customer support for personalized sizing advice.",
+        "ggnMu1C_QXS_text": "At Sporton, we spent over two years researching, testing, and perfecting our fabrics to deliver unmatched comfort, performance, and durability. Our products are designed to support you at every stage of your fitness journey—no matter your goal, body type, or activity level.",
+        "gguWVpth1AF_childItem_0": "Is Sporton quality really that special?",
+        "gguWVpth1AF_childItem_1": "Are your fabrics and materials sustainable?",
+        "ggykZp3qqwF_text": "<p>We currently ship nationwide and across Europe, with plans to expand even further!</p><ul>\n<li>\n<strong>Germany:</strong> Orders are delivered next day, and for customers in Berlin/Sporton's close friends, same day delivery may be available. (orders before 1pm)</li>\n<li>\n<strong>Other European Countries:</strong> Delivery typically takes 2–3 business days.</li>\n<li>\n<strong>International Orders:</strong> Shipping takes around 7 business days, depending on location.<br>Standard and express options are available at checkout, and you’ll receive a tracking link as soon as your order ships.</li>\n</ul>",
+        "ggzHGApmpcf_text": "We accept returns and exchanges within 30 days of delivery as long as items are unworn and with original tags attached. To initiate a return or exchange, simply visit our [Returns Portal] or contact us at <a href=\"mailto:support@sporton.com\" target=\"_blank\">support@sporton.</a>store",
+        "section_preload": "false"
+      },
+      "type": "gp-global-section-602852479155045298"
     },
     "gp_shopify_original_global_section_612971586319811131-1": {
-      "type": "gp-global-section-612971586319811131",
-      "settings": {
-        "section_preload": "false",
-        "checksum": "",
-        "ggEXB16zK_4_text_-1840396134": "Sign up and get access to our next fitness event, 10% off your first order and exclusive perks.",
-        "ggBjKIH6o08_text_-1722079293": "GET EXCLUSIVE  PERKS FROM US.",
-        "gg-Et2tYAms_successMessage_-996757296": "Thanks for contacting us. We'll get back to you as soon as possible.",
-        "gg-Et2tYAms_errorMessage_-1125111609": "Can’t send email. Please try again later.",
-        "ggWUB4GvP-h_placeholder_1756795826": "NAME",
-        "gg36EYr-pLn_placeholder_281460420": "EMAIL",
-        "ggxdEHk40NL_label_-1561042270": "SIGN UP",
-        "ggExJeL7P5O_srcSet_desktop_src_-1080165501": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/Core-Sport-Bra-black-backview_911deeac-b8ae-445a-9d2b-4001e39db06b.png",
-        "ggExJeL7P5O_alt_1978768214": "Alt Image",
-        "ggExJeL7P5O_title_-2124750075": "Image Title"
-      }
-    },
-    "gp_shopify_original_section_600515861823881877": {
-      "type": "gp-section-600515861823881877",
-      "settings": {
-        "section_preload": "true",
-        "checksum": ""
-      }
-    },
-    "gp_shopify_original_section_600648752440541771": {
-      "type": "gp-section-600648752440541771",
       "disabled": true,
       "settings": {
-        "section_preload": "false",
         "checksum": "",
-        "ggVZXUVpwGI_text": "PRODUCTS OF THE MONTH",
-        "ggfw5PxljAn_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-beige-sport-bra-_-leggings.webp",
-        "ggfw5PxljAn_background_tablet_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-beige-sport-bra-_-leggings.webp",
-        "ggfw5PxljAn_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-beige-sport-bra-_-leggings.webp",
+        "gg-Et2tYAms_errorMessage_-1125111609": "Can’t send email. Please try again later.",
+        "gg-Et2tYAms_successMessage_-996757296": "Thanks for contacting us. We'll get back to you as soon as possible.",
+        "gg36EYr-pLn_placeholder_281460420": "EMAIL",
+        "ggBjKIH6o08_text_-1722079293": "GET EXCLUSIVE  PERKS FROM US.",
+        "ggEXB16zK_4_text_-1840396134": "Sign up and get access to our next fitness event, 10% off your first order and exclusive perks.",
+        "ggExJeL7P5O_alt_1978768214": "Alt Image",
+        "ggExJeL7P5O_srcSet_desktop_src_-1080165501": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/Core-Sport-Bra-black-backview_911deeac-b8ae-445a-9d2b-4001e39db06b.png",
+        "ggExJeL7P5O_title_-2124750075": "Image Title",
+        "ggWUB4GvP-h_placeholder_1756795826": "NAME",
+        "ggxdEHk40NL_label_-1561042270": "SIGN UP",
+        "section_preload": "false"
+      },
+      "type": "gp-global-section-612971586319811131"
+    },
+    "gp_shopify_original_section_600515861823881877": {
+      "settings": {
+        "checksum": "",
+        "section_preload": "true"
+      },
+      "type": "gp-section-600515861823881877"
+    },
+    "gp_shopify_original_section_600648752440541771": {
+      "disabled": true,
+      "settings": {
+        "checksum": "",
         "gg0Z9cFkZtK_text": "Up to 20% Off",
-        "ggEohDyH1ty_text": "<p>products of the month </p>",
-        "ggd0OMIgoO__label": "Shop Now",
         "gg22qBBkYop_displayContent": "- {percent_discount}",
-        "ggNLUuWBg8N_label": "shop now",
-        "ggNLUuWBg8N_outOfStockLabel": "Out of stock",
-        "ggNLUuWBg8N_unavailableLabel": "Unavailable",
-        "ggNLUuWBg8N_variantSelectionRequiredMessage": "Please select a variant to add product to cart",
-        "ggNLUuWBg8N_successMessage": "Add product to cart successfully",
-        "ggNLUuWBg8N_errorMessage": "Cannot add product to cart",
-        "ggTPcf4F3DN_displayContent": "- {percent_discount}",
+        "ggEohDyH1ty_text": "<p>products of the month </p>",
+        "ggLuGgnsWb9_errorMessage": "Cannot add product to cart",
         "ggLuGgnsWb9_label": "shop now",
         "ggLuGgnsWb9_outOfStockLabel": "Out of stock",
+        "ggLuGgnsWb9_successMessage": "Add product to cart successfully",
         "ggLuGgnsWb9_unavailableLabel": "Unavailable",
         "ggLuGgnsWb9_variantSelectionRequiredMessage": "Please select a variant to add product to cart",
-        "ggLuGgnsWb9_successMessage": "Add product to cart successfully",
-        "ggLuGgnsWb9_errorMessage": "Cannot add product to cart"
-      }
+        "ggNLUuWBg8N_errorMessage": "Cannot add product to cart",
+        "ggNLUuWBg8N_label": "shop now",
+        "ggNLUuWBg8N_outOfStockLabel": "Out of stock",
+        "ggNLUuWBg8N_successMessage": "Add product to cart successfully",
+        "ggNLUuWBg8N_unavailableLabel": "Unavailable",
+        "ggNLUuWBg8N_variantSelectionRequiredMessage": "Please select a variant to add product to cart",
+        "ggTPcf4F3DN_displayContent": "- {percent_discount}",
+        "ggVZXUVpwGI_text": "PRODUCTS OF THE MONTH",
+        "ggd0OMIgoO__label": "Shop Now",
+        "ggfw5PxljAn_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-beige-sport-bra-_-leggings.webp",
+        "ggfw5PxljAn_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-beige-sport-bra-_-leggings.webp",
+        "ggfw5PxljAn_background_tablet_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-beige-sport-bra-_-leggings.webp",
+        "section_preload": "false"
+      },
+      "type": "gp-section-600648752440541771"
     },
     "gp_shopify_original_section_600649024952861333": {
-      "type": "gp-section-600649024952861333",
+      "disabled": true,
       "settings": {
-        "section_preload": "false",
         "checksum": "",
-        "ggRo5JXBe0F_text": "FIND THE RIGHT FITS FOR YOUR ROUTINE",
-        "gg2BmBqlZ2g_text": "<p>Workout fits, designed with your fitness needs in mind.</p>",
-        "ggVmGuDBHJR_background_desktop_image_src": "https://ucarecdn.com/71ddbace-c699-4541-83ef-3c9dd20d21de/-/format/auto/",
-        "ggVmGuDBHJR_background_desktop_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
-        "ggVmGuDBHJR_background_mobile_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
-        "ggi0_6S4QXl_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Athleisure-fit.webp",
-        "ggi0_6S4QXl_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Athleisure-fit.webp",
-        "ggL2436-hbi_text": "Athleisure ",
-        "ggya-AXPQWK_label": "Shop Now",
-        "gg4GEUWDPFm_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Cardio-fit.webp",
-        "ggZVDb4b06r_text": "Cardio",
-        "gg76P2z9y-Q_label": "Shop Now",
         "gg0mdVXusFj_background_desktop_image_src": "https://ucarecdn.com/90bf6f10-62be-44d9-8afe-7f78264bddb1/-/format/auto/",
         "gg0mdVXusFj_background_desktop_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
         "gg0mdVXusFj_background_mobile_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+        "gg2BmBqlZ2g_text": "<p>Workout fits, designed with your fitness needs in mind.</p>",
+        "gg4GEUWDPFm_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Cardio-fit.webp",
+        "gg76P2z9y-Q_label": "Shop Now",
+        "gg9l5BYp339_label": "Shop Now",
         "ggHyfOioSes_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Strength-fit.webp",
         "ggHyfOioSes_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Strength-fit.webp",
+        "ggL2436-hbi_text": "Athleisure ",
+        "ggRo5JXBe0F_text": "FIND THE RIGHT FITS FOR YOUR ROUTINE",
+        "ggVmGuDBHJR_background_desktop_image_src": "https://ucarecdn.com/71ddbace-c699-4541-83ef-3c9dd20d21de/-/format/auto/",
+        "ggVmGuDBHJR_background_desktop_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+        "ggVmGuDBHJR_background_mobile_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
         "ggWVReqn1mz_text": "Strength",
-        "gg9l5BYp339_label": "Shop Now"
-      }
+        "ggZVDb4b06r_text": "Cardio",
+        "ggi0_6S4QXl_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Athleisure-fit.webp",
+        "ggi0_6S4QXl_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Athleisure-fit.webp",
+        "ggya-AXPQWK_label": "Shop Now",
+        "section_preload": "false"
+      },
+      "type": "gp-section-600649024952861333"
     },
     "gp_shopify_original_section_600655086191903307": {
-      "type": "gp-section-600655086191903307",
+      "disabled": true,
       "settings": {
-        "section_preload": "false",
         "checksum": "",
+        "gg1TxGaTqRl_text": "NOW THE PERFECT TIME TO START",
+        "ggP495uBFsy_label": "<p>SHOP NOW </p>",
         "ggVq4hGY7bJ_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/hero-image.webp",
         "ggVq4hGY7bJ_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/hero-mobile.webp",
         "ggVq4hGY7bJ_background_mobile_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
-        "gg1TxGaTqRl_text": "NOW THE PERFECT TIME TO START",
-        "ggP495uBFsy_label": "<p>SHOP NOW </p>"
-      }
+        "section_preload": "false"
+      },
+      "type": "gp-section-600655086191903307"
     },
     "gp_shopify_original_section_600773683643941733": {
-      "type": "gp-section-600773683643941733",
+      "disabled": true,
       "settings": {
-        "section_preload": "false",
         "checksum": "",
-        "ggY2O9cielq_text": "EXPLORE OUR BEST SELLERS",
         "gg9YeKVLdm1_childItem_0": "<p>All in one </p>",
         "gg9YeKVLdm1_childItem_1": "<p>Tops </p>",
         "gg9YeKVLdm1_childItem_2": "<p>Bottoms</p>",
-        "ggycStbYtO4_label": "ADD TO CART",
-        "ggycStbYtO4_outOfStockLabel": "Out Of Stock",
-        "ggycStbYtO4_unavailableLabel": "Unavailable",
-        "ggycStbYtO4_successMessage": "Add product to cart successfully",
-        "ggycStbYtO4_errorMessage": "Cannot add product to cart",
-        "ggqvjPtwlbv_label": "View All",
-        "ggdeFy2YIRX_displayContent": "{percent_discount} off",
+        "ggQyGFgbnkc_label": "View All",
+        "ggY2O9cielq_text": "EXPLORE OUR BEST SELLERS",
+        "ggZOkqjzKfS_errorMessage": "Cannot add product to cart",
         "ggZOkqjzKfS_label": "ADD TO CART",
         "ggZOkqjzKfS_outOfStockLabel": "Out Of Stock",
-        "ggZOkqjzKfS_unavailableLabel": "Unavailable",
         "ggZOkqjzKfS_successMessage": "Add product to cart successfully",
-        "ggZOkqjzKfS_errorMessage": "Cannot add product to cart",
-        "ggoYugAEua-_label": "View All",
+        "ggZOkqjzKfS_unavailableLabel": "Unavailable",
+        "ggdeFy2YIRX_displayContent": "{percent_discount} off",
         "gghY6nknWnI_displayContent": "{percent_discount} off",
+        "ggi0YHxlnCP_errorMessage": "Cannot add product to cart",
         "ggi0YHxlnCP_label": "ADD TO CART",
         "ggi0YHxlnCP_outOfStockLabel": "Out Of Stock",
-        "ggi0YHxlnCP_unavailableLabel": "Unavailable",
         "ggi0YHxlnCP_successMessage": "Add product to cart successfully",
-        "ggi0YHxlnCP_errorMessage": "Cannot add product to cart",
-        "ggQyGFgbnkc_label": "View All"
-      }
+        "ggi0YHxlnCP_unavailableLabel": "Unavailable",
+        "ggoYugAEua-_label": "View All",
+        "ggqvjPtwlbv_label": "View All",
+        "ggycStbYtO4_errorMessage": "Cannot add product to cart",
+        "ggycStbYtO4_label": "ADD TO CART",
+        "ggycStbYtO4_outOfStockLabel": "Out Of Stock",
+        "ggycStbYtO4_successMessage": "Add product to cart successfully",
+        "ggycStbYtO4_unavailableLabel": "Unavailable",
+        "section_preload": "false"
+      },
+      "type": "gp-section-600773683643941733"
     },
     "gp_shopify_original_section_600776111323874156": {
-      "type": "gp-section-600776111323874156",
       "settings": {
-        "section_preload": "false",
-        "checksum": ""
-      }
+        "checksum": "",
+        "section_preload": "false"
+      },
+      "type": "gp-section-600776111323874156"
     },
     "gp_shopify_original_section_604253741578715823": {
-      "type": "gp-section-604253741578715823",
+      "disabled": true,
       "settings": {
-        "section_preload": "false",
         "checksum": "",
+        "ggIKkKXe4ED_label": "<p>START HERE</p>",
+        "ggMZSwYjSUx_text": "FOR THOSE WHO <br>DESIRE TO BE BETTER ",
         "ggqMi2UiuPJ_background_desktop_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/hero-picture.png",
         "ggqMi2UiuPJ_background_mobile_image_src": "https://cdn.shopify.com/s/files/1/0951/2815/8594/files/sporton-Strength-fit.webp",
         "ggqMi2UiuPJ_background_mobile_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
-        "ggMZSwYjSUx_text": "FOR THOSE WHO <br>DESIRE TO BE BETTER ",
-        "ggIKkKXe4ED_label": "<p>START HERE</p>"
-      }
+        "section_preload": "false"
+      },
+      "type": "gp-section-604253741578715823"
     },
     "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-secondary",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        },
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "var(--color-foreground-heading)",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        }
-      },
       "block_order": [
         "text_YLPk4p",
+        "text_CBCERp",
         "button_H9gpTf"
       ],
-      "disabled": true,
+      "blocks": {
+        "button_H9gpTf": {
+          "blocks": {},
+          "name": "t:names.button",
+          "settings": {
+            "custom_width": 100,
+            "custom_width_mobile": 35,
+            "label": "GIFT NOW",
+            "link": "https://sporton.store/products/digital-giftcard",
+            "open_in_new_tab": false,
+            "style_class": "button",
+            "width": "fit-content",
+            "width_mobile": "custom"
+          },
+          "type": "button"
+        },
+        "text_CBCERp": {
+          "blocks": {},
+          "name": "t:names.text",
+          "settings": {
+            "alignment": "center",
+            "background": true,
+            "background_color": "rgba(0,0,0,0)",
+            "case": "none",
+            "color": "var(--color-foreground)",
+            "corner_radius": 0,
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "letter_spacing": "normal",
+            "line_height": "normal",
+            "max_width": "normal",
+            "padding-block-end": 0,
+            "padding-block-start": 0,
+            "padding-inline-end": 0,
+            "padding-inline-start": 0,
+            "text": "<p>GIFT SOMEONE YOU LOVE</p>",
+            "type_preset": "rte",
+            "width": "100%",
+            "wrap": "pretty"
+          },
+          "type": "text"
+        },
+        "text_YLPk4p": {
+          "blocks": {},
+          "name": "t:names.heading",
+          "settings": {
+            "alignment": "center",
+            "background": false,
+            "background_color": "#00000026",
+            "case": "none",
+            "color": "var(--color-foreground-heading)",
+            "corner_radius": 0,
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "letter_spacing": "normal",
+            "line_height": "normal",
+            "max_width": "normal",
+            "padding-block-end": 0,
+            "padding-block-start": 0,
+            "padding-inline-end": 0,
+            "padding-inline-start": 0,
+            "text": "<h2>GIFTING SEASON</h2>",
+            "type_preset": "h2",
+            "width": "100%",
+            "wrap": "pretty"
+          },
+          "type": "text"
+        }
+      },
       "name": "t:names.hero",
       "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
         "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-6",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
         "blurred_reflection": false,
-        "reflection_opacity": 75,
+        "color_scheme": "scheme-6",
+        "content_direction": "column",
+        "custom_mobile_media": false,
+        "gap": 0,
+        "gradient_direction": "to top",
+        "horizontal_alignment": "space-between",
+        "horizontal_alignment_flex_direction_column": "center",
+        "image_1": "shopify://shop_images/2B561406-D614-4149-AFD3-63E461F68750.png",
+        "link": "",
+        "media_type_1": "image",
+        "media_type_1_mobile": "image",
+        "media_type_2": "image",
+        "media_type_2_mobile": "image",
+        "open_in_new_tab": false,
+        "overlay_color": "#12121266",
+        "overlay_style": "gradient",
+        "padding-block-end": 72,
         "padding-block-start": 100,
-        "padding-block-end": 72
-      }
+        "reflection_opacity": 75,
+        "section_height": "large",
+        "section_height_custom": 50,
+        "section_width": "full-width",
+        "stack_media_on_mobile": false,
+        "toggle_overlay": true,
+        "vertical_alignment": "flex-end",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "vertical_on_mobile": true,
+        "video_1": "shopify://files/videos/header.mp4"
+      },
+      "type": "hero"
     },
     "product_list_fa6P9H": {
-      "type": "product-list",
       "blocks": {
         "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
-          "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
+          "block_order": [
+            "product_list_text_YFtzcL",
+            "product_list_button_MWeP9V"
+          ],
           "blocks": {
             "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
+              "blocks": {},
               "name": "t:names.product_list_button",
               "settings": {
+                "custom_width": 100,
+                "custom_width_mobile": 100,
                 "label": "View all",
                 "open_in_new_tab": false,
                 "style_class": "link",
                 "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
+                "width_mobile": "fit-content"
               },
-              "blocks": {}
+              "type": "_product-list-button"
             },
             "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
+              "blocks": {},
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h4",
+                "background": false,
+                "background_color": "#00000026",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "corner_radius": 0,
                 "font": "var(--font-body--family)",
                 "font_size": "",
-                "line_height": "normal",
                 "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
+                "line_height": "normal",
+                "max_width": "normal",
                 "padding-block-end": 0,
+                "padding-block-start": 0,
+                "padding-inline-end": 0,
                 "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "type_preset": "h4",
+                "width": "fit-content",
+                "wrap": "pretty"
               },
-              "blocks": {}
+              "type": "_product-list-text"
             }
           },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
-        },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+          "name": "t:names.header",
           "settings": {
-            "product_card_gap": 4,
-            "inherit_color_scheme": true,
-            "color_scheme": "",
+            "align_baseline": true,
+            "background_image_position": "cover",
+            "background_media": "none",
             "border": "none",
-            "border_width": 1,
             "border_opacity": 100,
             "border_radius": 0,
-            "padding-block-start": 0,
+            "border_width": 1,
+            "color_scheme": "",
+            "content_direction": "row",
+            "custom_height": 100,
+            "custom_width": 100,
+            "custom_width_mobile": 100,
+            "gap": 12,
+            "height": "fit",
+            "horizontal_alignment": "space-between",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "inherit_color_scheme": true,
             "padding-block-end": 0,
+            "padding-block-start": 0,
+            "padding-inline-end": 0,
             "padding-inline-start": 0,
-            "padding-inline-end": 0
+            "vertical_alignment": "flex-end",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": false,
+            "video_position": "cover",
+            "width": "fill",
+            "width_mobile": "fill"
           },
-          "blocks": {
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "color": "var(--color-foreground)",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "var(--color-foreground)",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
+          "static": true,
+          "type": "_product-list-content"
+        },
+        "static-product-card": {
           "block_order": [
             "product_card_gallery_677WP3",
             "product_title_YXxMTj",
             "price_JQzVV4"
-          ]
+          ],
+          "blocks": {
+            "price_JQzVV4": {
+              "blocks": {},
+              "name": "t:names.product_price",
+              "settings": {
+                "alignment": "left",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "letter_spacing": "normal",
+                "line_height": "normal",
+                "padding-block-end": 0,
+                "padding-block-start": 0,
+                "padding-inline-end": 0,
+                "padding-inline-start": 0,
+                "show_installments": false,
+                "show_sale_price_first": true,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%"
+              },
+              "type": "price"
+            },
+            "product_card_gallery_677WP3": {
+              "blocks": {},
+              "name": "t:names.product_card_media",
+              "settings": {
+                "border": "none",
+                "border_opacity": 100,
+                "border_radius": 0,
+                "border_width": 1,
+                "image_ratio": "adapt",
+                "padding-block-end": 0,
+                "padding-block-start": 0,
+                "padding-inline-end": 0,
+                "padding-inline-start": 0
+              },
+              "type": "_product-card-gallery"
+            },
+            "product_title_YXxMTj": {
+              "blocks": {},
+              "name": "t:names.product_title",
+              "settings": {
+                "alignment": "left",
+                "background": false,
+                "background_color": "#00000026",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "corner_radius": 0,
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "letter_spacing": "normal",
+                "line_height": "normal",
+                "max_width": "normal",
+                "padding-block-end": 0,
+                "padding-block-start": 4,
+                "padding-inline-end": 0,
+                "padding-inline-start": 0,
+                "type_preset": "rte",
+                "width": "100%",
+                "wrap": "pretty"
+              },
+              "type": "product-title"
+            }
+          },
+          "name": "t:names.product_card",
+          "settings": {
+            "border": "none",
+            "border_opacity": 100,
+            "border_radius": 0,
+            "border_width": 1,
+            "color_scheme": "",
+            "inherit_color_scheme": true,
+            "padding-block-end": 0,
+            "padding-block-start": 0,
+            "padding-inline-end": 0,
+            "padding-inline-start": 0,
+            "product_card_gap": 4
+          },
+          "static": true,
+          "type": "_product-card"
         }
       },
       "disabled": true,
       "name": "Featured collection",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
+        "collection": "all",
         "color_scheme": "scheme-1",
+        "columns": 4,
+        "columns_gap": 8,
+        "gap": 28,
+        "horizontal_alignment": "flex-start",
+        "icons_shape": "none",
+        "icons_style": "arrow",
+        "layout_type": "grid",
+        "max_products": 8,
+        "mobile_card_size": "60cqw",
+        "mobile_columns": "2",
+        "padding-block-end": 48,
         "padding-block-start": 48,
-        "padding-block-end": 48
-      }
+        "rows_gap": 24,
+        "section_width": "page-width"
+      },
+      "type": "product-list"
+    },
+    "slideshow_EYhptE": {
+      "block_order": [
+        "slide_gb9Riw"
+      ],
+      "blocks": {
+        "slide_gb9Riw": {
+          "block_order": [
+            "text_MeeFnA",
+            "text_ktqdEW",
+            "text_LamaF3",
+            "button_BTGNgE"
+          ],
+          "blocks": {
+            "button_BTGNgE": {
+              "blocks": {},
+              "settings": {
+                "custom_width": 100,
+                "custom_width_mobile": 100,
+                "label": "JOIN THE MOVEMENT",
+                "link": "https://sporton.store/pages/Affiliates",
+                "open_in_new_tab": false,
+                "style_class": "button-secondary",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              },
+              "type": "button"
+            },
+            "text_LamaF3": {
+              "blocks": {},
+              "settings": {
+                "alignment": "left",
+                "background": false,
+                "background_color": "#00000026",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "corner_radius": 0,
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "letter_spacing": "normal",
+                "line_height": "normal",
+                "max_width": "normal",
+                "padding-block-end": 20,
+                "padding-block-start": 0,
+                "padding-inline-end": 0,
+                "padding-inline-start": 0,
+                "text": "<p>The next Sporton community event is coming. Be there.</p><p>Berlin. October 3rd. 25 spots.</p>",
+                "type_preset": "rte",
+                "width": "fit-content",
+                "wrap": "pretty"
+              },
+              "type": "text"
+            },
+            "text_MeeFnA": {
+              "blocks": {},
+              "name": "t:names.heading",
+              "settings": {
+                "alignment": "left",
+                "background": false,
+                "background_color": "#00000026",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "corner_radius": 0,
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "letter_spacing": "normal",
+                "line_height": "normal",
+                "max_width": "normal",
+                "padding-block-end": 0,
+                "padding-block-start": 0,
+                "padding-inline-end": 0,
+                "padding-inline-start": 0,
+                "text": "<h3>YOU MOVE BETTER WHEN YOU MOVE WITH PEOPLE </h3>",
+                "type_preset": "rte",
+                "width": "fit-content",
+                "wrap": "pretty"
+              },
+              "type": "text"
+            },
+            "text_ktqdEW": {
+              "blocks": {},
+              "settings": {
+                "alignment": "left",
+                "background": false,
+                "background_color": "#00000026",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "corner_radius": 0,
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "letter_spacing": "normal",
+                "line_height": "normal",
+                "max_width": "normal",
+                "padding-block-end": 20,
+                "padding-block-start": 0,
+                "padding-inline-end": 0,
+                "padding-inline-start": 0,
+                "text": "<h5>The Sporton Fitness Community brings together people who believe that showing up for yourself is one of the most important things you can do. We host events, outdoor mat sessions, community runs, morning meetups, because we know that fitness is not just physical. It is connection. It is the person next to you on the grass who makes you stay five minutes longer.</h5>",
+                "type_preset": "rte",
+                "width": "fit-content",
+                "wrap": "pretty"
+              },
+              "type": "text"
+            }
+          },
+          "settings": {
+            "align_baseline": false,
+            "color_scheme": "",
+            "content_direction": "column",
+            "gap": 12,
+            "gradient_direction": "to top",
+            "horizontal_alignment": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
+            "image_1": "shopify://shop_images/DSC06620_2.jpg",
+            "inherit_color_scheme": true,
+            "media_type_1": "image",
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "padding-block-end": 48,
+            "padding-block-start": 48,
+            "padding-inline-end": 48,
+            "padding-inline-start": 48,
+            "toggle_overlay": false,
+            "vertical_alignment": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "vertical_on_mobile": true
+          },
+          "type": "_slide"
+        }
+      },
+      "name": "t:names.slideshow_inset",
+      "settings": {
+        "autoplay": false,
+        "autoplay_speed": 4,
+        "color_scheme": "",
+        "content_position": "below-media",
+        "corner_radius": 20,
+        "display_mode": "with_hints",
+        "full_frame_on_mobile": false,
+        "icons_shape": "none",
+        "icons_style": "arrows_large",
+        "padding-block-end": 0,
+        "padding-block-start": 0,
+        "section_width": "full-width",
+        "slide_height": "medium",
+        "slideshow_controls_style": "none",
+        "slideshow_gap": 18
+      },
+      "type": "slideshow"
     }
   }
 }

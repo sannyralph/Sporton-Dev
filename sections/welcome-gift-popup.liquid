@@ -1,0 +1,178 @@
+{%- comment -%}
+  Sporton welcome gift (full-page scratch card). Loaded from layout/theme.liquid.
+  Test helpers: ?wg_preview=1 (show now, ignore memory), ?wg_lang=de (German), ?wg_reset=1 (forget visitor state).
+{%- endcomment -%}
+{%- liquid
+  assign wg_skip = false
+  if section.settings.enabled == false
+    assign wg_skip = true
+  endif
+  if template.name == 'cart' or template.name == 'password' or template.name == 'gift_card' or template.directory == 'customers'
+    assign wg_skip = true
+  endif
+  if customer and customer.accepts_marketing
+    assign wg_skip = true
+  endif
+  assign wg_lang = 'en'
+  if request.locale.iso_code contains 'de'
+    assign wg_lang = 'de'
+  endif
+  assign wg_image = section.settings.image
+  if wg_image == blank
+    for img in all_products['all-in-one-jumpsuit-pink'].images
+      if img.src contains 'sculpting-fit-3'
+        assign wg_image = img
+        break
+      endif
+    endfor
+  endif
+  if wg_image == blank
+    assign wg_image = all_products['all-in-one-jumpsuit-pink'].featured_image
+  endif
+  assign wg_alt = 'Woman in the CAICOS pink all-in-one jumpsuit'
+  assign wg_privacy = shop.privacy_policy.url | default: '/policies/privacy-policy'
+-%}
+{%- unless wg_skip -%}
+{{ 'welcome-gift-popup.css' | asset_url | stylesheet_tag }}
+<dialog id="WelcomeGift" class="wg" data-wg-aria="dialog_label" data-state="scratch">
+  <div class="wg__layout">
+    <div class="wg__content">
+      <button type="button" class="wg__close" data-wg-close data-wg-aria="close">
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <div class="wg__top">
+        {%- if settings.logo != blank -%}
+          {{ settings.logo | image_url: height: 160 | image_tag: class: 'wg__logo', alt: shop.name, loading: 'eager' }}
+        {%- else -%}
+          <span class="wg__logo-text">{{ shop.name }}</span>
+        {%- endif -%}
+      </div>
+      <div class="wg__main">
+        {%- if section.settings.test_mode -%}<p class="wg__testflag" data-wg-t="test_flag"></p>{%- endif -%}
+        <h2 id="WelcomeGiftTitle" class="wg__title" tabindex="-1" data-wg-show="scratch revealed success"></h2>
+        <div class="wg__card" data-wg-show="scratch revealed form">
+          <div class="wg__prize">
+            <p class="wg__won" data-wg-t="won"></p>
+            <p class="wg__prize-value" data-wg-t="prize"></p>
+          </div>
+          <canvas class="wg__foil" aria-hidden="true"></canvas>
+        </div>
+        {%- if section.settings.show_fair_line -%}
+          <p class="wg__fair" data-wg-show="revealed form" data-wg-t="fair" hidden></p>
+        {%- endif -%}
+        <button type="button" class="wg__btn" data-wg-show="scratch revealed" data-wg-claim data-wg-t="claim"></button>
+
+        <form class="wg__form" data-wg-form data-wg-show="form" novalidate hidden>
+          <p class="wg__text" data-wg-t="form_intro"></p>
+          <div class="wg__field">
+            <label for="WelcomeGiftEmail" data-wg-t="email_label"></label>
+            <input id="WelcomeGiftEmail" type="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="WelcomeGiftError">
+          </div>
+          <p id="WelcomeGiftError" class="wg__error" role="alert" data-wg-error></p>
+          <button type="submit" class="wg__btn" data-wg-t="submit"></button>
+          <p class="wg__legal"><span data-wg-t="legal"></span> <a href="{{ wg_privacy }}" target="_blank" rel="noopener" data-wg-t="privacy_link"></a></p>
+          <p class="wg__legal" data-wg-t="terms"></p>
+        </form>
+
+        <p class="wg__text" data-wg-show="success" data-wg-t="success_text" hidden></p>
+        <button type="button" class="wg__btn" data-wg-show="success" data-wg-close data-wg-t="continue" hidden></button>
+        <button type="button" class="wg__link" data-wg-show="scratch revealed form" data-wg-close data-wg-t="no_thanks"></button>
+        <p class="wg__sr" role="status" aria-live="polite" data-wg-live></p>
+      </div>
+    </div>
+    <div class="wg__media">
+      {%- if wg_image != blank -%}
+        {{ wg_image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '700, 1000, 1300, 1600', sizes: '(min-width: 750px) 50vw, 1px', alt: wg_alt }}
+      {%- endif -%}
+    </div>
+  </div>
+</dialog>
+<script type="application/json" id="WelcomeGiftConfig">
+{
+  "companyId": {{ section.settings.company_id | json }},
+  "listId": {{ section.settings.list_id | json }},
+  "testMode": {{ section.settings.test_mode | json }},
+  "delay": {{ section.settings.delay_seconds | json }},
+  "scrollPercent": {{ section.settings.scroll_percent | json }},
+  "snoozeDays": {{ section.settings.snooze_days | json }},
+  "waitForConsent": {{ section.settings.wait_for_consent | json }},
+  "showFairLine": {{ section.settings.show_fair_line | json }},
+  "offerId": "welcome-gift-10-socks-2026-12",
+  "lang": {{ wg_lang | json }},
+  "strings": {
+    "en": {
+      "dialog_label": "Sporton welcome gift",
+      "test_flag": "Test mode: sign-ups are not sent to Klaviyo.",
+      "title": "Try your luck",
+      "title_success": "Check your inbox",
+      "foil": "Scratch here",
+      "won": "You've won",
+      "prize": "10% off + 2 free pairs of socks",
+      "fair": "Every new subscriber gets this welcome gift.",
+      "claim": "Claim my offer",
+      "announce": "You've won 10% off and 2 free pairs of socks.",
+      "announce_fair": "Every new subscriber gets this welcome gift.",
+      "form_intro": "Enter your email to receive your offer.",
+      "email_label": "Email address",
+      "submit": "Unlock my offer",
+      "sending": "Sending…",
+      "legal": "You get Sporton emails about new drops, events and offers. You can unsubscribe at any time.",
+      "privacy_link": "Privacy policy",
+      "terms": "One code per person, for your first order.",
+      "success_text": "Confirm your email address. Your gift code comes straight after.",
+      "continue": "Continue shopping",
+      "no_thanks": "No, thanks",
+      "close": "Close",
+      "err_email": "That email address looks incomplete. Check it and try again.",
+      "err_network": "We couldn't send your offer. Check your connection and try again."
+    },
+    "de": {
+      "dialog_label": "Sporton Willkommensgeschenk",
+      "test_flag": "Testmodus: Anmeldungen gehen nicht an Klaviyo.",
+      "title": "Versuch dein Glück",
+      "title_success": "Schau in dein Postfach",
+      "foil": "Hier rubbeln",
+      "won": "Du hast gewonnen",
+      "prize": "10 % Rabatt + 2 Paar Socken gratis",
+      "fair": "Alle neuen Abonnent:innen bekommen dieses Willkommensgeschenk.",
+      "claim": "Angebot sichern",
+      "announce": "Du hast gewonnen: 10 % Rabatt und 2 Paar Socken gratis.",
+      "announce_fair": "Alle neuen Abonnent:innen bekommen dieses Willkommensgeschenk.",
+      "form_intro": "Gib deine E-Mail-Adresse ein, um dein Angebot zu erhalten.",
+      "email_label": "E-Mail-Adresse",
+      "submit": "Angebot freischalten",
+      "sending": "Wird gesendet …",
+      "legal": "Du bekommst E-Mails von Sporton zu neuen Kollektionen, Events und Angeboten. Du kannst dich jederzeit abmelden.",
+      "privacy_link": "Datenschutzerklärung",
+      "terms": "Ein Code pro Person, für deine erste Bestellung.",
+      "success_text": "Bestätige deine E-Mail-Adresse. Dein Geschenkcode kommt direkt danach.",
+      "continue": "Weiter einkaufen",
+      "no_thanks": "Nein, danke",
+      "close": "Schließen",
+      "err_email": "Die E-Mail-Adresse ist unvollständig. Prüfe sie und versuch es noch einmal.",
+      "err_network": "Wir konnten dein Angebot nicht senden. Prüfe deine Verbindung und versuch es noch einmal."
+    }
+  }
+}
+</script>
+<script src="{{ 'welcome-gift-popup.js' | asset_url }}" defer></script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Welcome gift popup",
+  "class": "welcome-gift-popup-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the popup", "default": true },
+    { "type": "checkbox", "id": "test_mode", "label": "Test mode (sign-ups are not sent to Klaviyo)", "default": false },
+    { "type": "checkbox", "id": "show_fair_line", "label": "Show 'Every new subscriber gets this welcome gift.'", "info": "Keeps the 'You've won' wording clear under German consumer law (UWG). Ask before you turn it off.", "default": true },
+    { "type": "text", "id": "company_id", "label": "Klaviyo public company ID", "default": "WbsSiN" },
+    { "type": "text", "id": "list_id", "label": "Klaviyo list ID (double opt-in)", "default": "S7EJxD" },
+    { "type": "checkbox", "id": "wait_for_consent", "label": "Wait until the cookie banner is answered", "default": true },
+    { "type": "range", "id": "delay_seconds", "label": "Show after (seconds)", "min": 3, "max": 30, "step": 1, "default": 10 },
+    { "type": "range", "id": "scroll_percent", "label": "Or after scrolling (%)", "min": 10, "max": 90, "step": 5, "default": 50 },
+    { "type": "range", "id": "snooze_days", "label": "Hide after closing (days)", "min": 1, "max": 60, "step": 1, "default": 14 },
+    { "type": "image_picker", "id": "image", "label": "Image on the right (default: CAICOS pink all-in-one)" }
+  ]
+}
+{% endschema %}

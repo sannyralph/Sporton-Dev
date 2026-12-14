@@ -10,14 +10,16 @@ import { CartAddEvent } from '@theme/events';
  * @extends {DialogComponent}
  */
 class CartDrawerComponent extends DialogComponent {
-  #FREE_SHIPPING_THRESHOLD = 80;
+  #FREE_SHIPPING_THRESHOLD = 60;
   /** @type {number} */
   #summaryThreshold = 0.5;
+
 
   connectedCallback() {
     super.connectedCallback();
     document.addEventListener(CartAddEvent.eventName, this.#handleCartAdd);
     this.addEventListener(DialogOpenEvent.eventName, this.#updateStickyState);
+    this.addEventListener('click', this.#handleCompleteSetClick);
 
     // Inject styles once
     if (!document.getElementById('cart-drawer-progress-styles')) {
@@ -36,15 +38,39 @@ class CartDrawerComponent extends DialogComponent {
     super.disconnectedCallback();
     document.removeEventListener(CartAddEvent.eventName, this.#handleCartAdd);
     this.removeEventListener(DialogOpenEvent.eventName, this.#updateStickyState);
+    this.removeEventListener('click', this.#handleCompleteSetClick);
   }
 
-  #handleCartAdd = () => {
-    this.#injectCartProgressBar();
-    this.#updateCartProgress();
-    if (this.hasAttribute('auto-open')) {
-      this.showDialog();
+#handleCartAdd = (event) => {
+  const source = event?.detail?.data?.source;
+  const didError = event?.detail?.data?.didError;
+
+  if (didError) return;
+
+  const isProductAdd =
+    source === 'product-form-component' ||
+    source === 'cart-drawer-complete-set';
+
+  if (!isProductAdd) return;
+
+  window.setTimeout(() => {
+    const currentDrawer = document.querySelector('cart-drawer-component');
+
+    if (!currentDrawer) return;
+
+    if (
+      source === 'product-form-component' &&
+      typeof currentDrawer.open === 'function'
+    ) {
+      currentDrawer.open();
+      return;
     }
-  };
+
+    if (typeof currentDrawer.updateCartProgress === 'function') {
+      currentDrawer.updateCartProgress();
+    }
+  }, 150);
+};
 
   open() {
     this.showDialog();
@@ -64,7 +90,7 @@ class CartDrawerComponent extends DialogComponent {
   }
 
  #injectCartProgressBar() {
-  const content = this.refs?.dialog?.querySelector('.cart-drawer__content');
+  const content = this.refs?.dialog?.querySelector('.cart-drawer__summary');
   if (!content) return;
 
   // Only inject once
@@ -117,16 +143,97 @@ content.prepend(wrapper);
       let progress, msg;
       if (subtotal < this.#FREE_SHIPPING_THRESHOLD) {
         progress = Math.min((subtotal / this.#FREE_SHIPPING_THRESHOLD) * 100, 100);
-        msg = `Just €${(this.#FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} more for free delivery + daily hydrating kit.`;
+        msg = `JUST €${(this.#FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} MORE FOR FREE DELIVERY + 2 FREE GIFTS.`;
       } else {
         progress = 100;
-        msg = "Congratulations! You've unlocked a daily hydrating kit, plus free delivery on this order.";
+        msg =  "CONGRATS, YOU'VE UNLOCKED FREE SHIPPING & 2 FREE GIFTS!!!";
       }
       bar.style.width = `${progress}%`;
       message.textContent = msg;
     });
 }
+updateCartProgress() {
+  this.#updateCartProgress();
+}
 
+#handleCompleteSetClick = async (/** @type {MouseEvent} */ event) => {
+  if (!(event.target instanceof Element)) return;
+
+  const button = event.target.closest('[data-cart-complete-set-add]');
+
+  if (!(button instanceof HTMLButtonElement) || !this.contains(button)) {
+    return;
+  }
+
+  const variantId = button.dataset.variantId;
+
+  if (!variantId || button.disabled) return;
+
+  const originalText = button.textContent || '+';
+
+  button.disabled = true;
+  button.textContent = '…';
+
+  try {
+    const sectionIds = Array.from(
+      document.querySelectorAll('cart-items-component[data-section-id]')
+    )
+      .map((element) => {
+        const sectionElement = /** @type {HTMLElement} */ (element);
+        return sectionElement.dataset.sectionId;
+      })
+      .filter(Boolean);
+
+    const response = await fetch(Theme.routes.cart_add_url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        items: [
+          {
+            id: Number(variantId),
+            quantity: 1,
+          },
+        ],
+        sections: sectionIds.join(','),
+        sections_url: window.location.pathname,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || data.status) {
+      throw new Error(
+        data.description || data.message || 'Unable to add product'
+      );
+    }
+
+    document.dispatchEvent(
+      new CartAddEvent(data, this.id, {
+        source: 'cart-drawer-complete-set',
+        productId: button.dataset.productId,
+        variantId,
+        sections: data.sections || {},
+      })
+    );
+
+    button.textContent = '✓';
+
+    window.setTimeout(() => {
+      if (button.isConnected) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }, 1200);
+  } catch (error) {
+    console.error('Complete the set add error:', error);
+
+    button.disabled = false;
+    button.textContent = originalText;
+  }
+};
 
   #updateStickyState() {
     const { dialog } = /** @type {Refs} */ (this.refs);

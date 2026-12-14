@@ -17,7 +17,7 @@
         "announcement_f68xdf": {
           "type": "_announcement",
           "settings": {
-            "text": "Which Sporton fit is right for your routine?",
+            "text": "NEW HERE? SIGN UP AND GET 10% OFF + 2 FREE PAIRS OF SOCKS",
             "link": "",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
@@ -26,38 +26,10 @@
             "case": "none"
           },
           "blocks": {}
-        },
-        "announcement_FEccka": {
-          "type": "_announcement",
-          "settings": {
-            "text": "Free delivery when spend €60 | Free daily hydration kit when you spend €80",
-            "link": "",
-            "font": "var(--font-body--family)",
-            "font_size": "0.75rem",
-            "weight": "",
-            "letter_spacing": "tight",
-            "case": "none"
-          },
-          "blocks": {}
-        },
-        "announcement_QHiN8i": {
-          "type": "_announcement",
-          "settings": {
-            "text": "Gift someone who desires is to be better everyday",
-            "link": "shopify://products/digital-giftcard",
-            "font": "var(--font-body--family)",
-            "font_size": "0.75rem",
-            "weight": "",
-            "letter_spacing": "tight",
-            "case": "none"
-          },
-          "blocks": {}
         }
       },
       "block_order": [
-        "announcement_f68xdf",
-        "announcement_FEccka",
-        "announcement_QHiN8i"
+        "announcement_f68xdf"
       ],
       "name": "t:names.announcement_bar",
       "settings": {

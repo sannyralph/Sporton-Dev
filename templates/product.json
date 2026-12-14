@@ -843,6 +843,7 @@
     },
     "gp_shopify_original_global_section_602851221115503244-2": {
       "type": "gp-global-section-602851221115503244",
+      "disabled": true,
       "settings": {
         "section_preload": "false",
         "checksum": "",

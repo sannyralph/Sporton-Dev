@@ -28,7 +28,7 @@
   <div class="custom-slider-track-wrapper">
     <div class="custom-slider-track">
       {%- if collection != blank -%}
-        {%- for product in collection.products limit: 4 -%}
+        {%- for product in collection.products limit: products_to_show -%}
           {%- liquid
             assign is_new = false
             for tag in product.tags
@@ -48,12 +48,31 @@
                 assign size_option_index = forloop.index0
               endif
             endfor
+            assign sale_variant = product.selected_or_first_available_variant
+            assign sale_price = sale_variant.price
+            assign original_price = sale_variant.compare_at_price | default: 0
+            assign is_on_sale = false
+            assign discount_percentage = 0
+
+            if original_price > sale_price
+              assign is_on_sale = true
+              assign discount_amount = original_price | minus: sale_price
+              assign discount_percentage = discount_amount | times: 100 | divided_by: original_price | round
+            endif
           -%}
 
           <a href="{{ product.url }}" class="custom-product-card">
             <div class="custom-product-card__image-wrapper">
               {%- if is_new -%}
                 <span class="custom-product-card__badge">New</span>
+              {%- endif -%}
+              {%- if is_on_sale -%}
+                <span
+                  class="custom-product-card__sale-badge"
+                  aria-label="{{ discount_percentage }}% off"
+                >
+                  {{ discount_percentage }}% OFF
+                </span>
               {%- endif -%}
               {%- if product.featured_image -%}
                 {{
@@ -99,7 +118,13 @@
       -%}
 
       {%- if variant_for_size != nil -%}
-        <form method="post" action="/cart/add" class="size-add-form" style="margin:0;">
+        <form
+            method="post"
+            action="/cart/add"
+            class="size-add-form"
+            data-product-id="{{ product.id }}"
+            style="margin:0;"
+          >
           <input type="hidden" name="id" value="{{ variant_for_size.id }}">
           <button type="submit" class="custom-product-card__size-pill" aria-label="Add size {{ size_value }}">
             {{ size_value }}
@@ -116,7 +141,17 @@
 
             <div class="custom-product-card__info">
               <p class="custom-product-card__title">{{ product.title }}</p>
-              <p class="custom-product-card__price">{{ product.price | money }}</p>
+              <div class="custom-product-card__price-row">
+            <span class="custom-product-card__price{% if is_on_sale %} custom-product-card__price--sale{% endif %}">
+              {{ sale_price | money }}
+            </span>
+
+            {%- if is_on_sale -%}
+              <s class="custom-product-card__compare-price">
+                {{ original_price | money }}
+              </s>
+            {%- endif -%}
+          </div>
             </div>
           </a>
         {%- endfor -%}
@@ -231,7 +266,44 @@
     padding: 4px 10px;
     border-radius: 20px;
   }
+  
+.custom-product-card__sale-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  background: #fff;
+  color: #111;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
 
+.custom-product-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.custom-product-card__price--sale {
+  color: #111 !important;
+  font-weight: 700;
+}
+
+.custom-product-card__compare-price {
+  color: #777;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
   /* Quick select overlay */
  .custom-product-card__quick-select {
   position: absolute;
@@ -403,6 +475,99 @@
       wrapper.scrollLeft = scrollLeft - walk;
     });
   }
+
+  document.querySelectorAll('.size-add-form').forEach((form) => {
+  if (form.dataset.ajaxBound === 'true') return;
+
+  form.dataset.ajaxBound = 'true';
+
+  // Prevent the parent product link from navigating to the product page.
+  form.addEventListener('click', (event) => {
+    event.stopPropagation();
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    const button = form.querySelector('button[type="submit"]');
+
+    if (!(button instanceof HTMLButtonElement) || button.disabled) {
+      return;
+    }
+
+    const originalText = button.textContent || '';
+
+    button.disabled = true;
+    button.textContent = '...';
+
+    try {
+      const formData = new FormData(form);
+
+      const sectionIds = Array.from(
+        document.querySelectorAll(
+          'cart-items-component[data-section-id]'
+        )
+      )
+        .map((element) => element.dataset.sectionId)
+        .filter(Boolean);
+
+      if (sectionIds.length > 0) {
+        formData.append('sections', sectionIds.join(','));
+      }
+
+      formData.append('sections_url', window.location.pathname);
+
+      const response = await fetch('/cart/add.js', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+        },
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || data.status) {
+        throw new Error(
+          data.description || data.message || 'Unable to add product'
+        );
+      }
+
+      document.dispatchEvent(
+        new CustomEvent('cart:update', {
+          bubbles: true,
+          detail: {
+            resource: data,
+            sourceId: 'custom-product-slider',
+            data: {
+              source: 'product-form-component',
+              productId: form.dataset.productId || '',
+              variantId:
+                form.querySelector('input[name="id"]')?.value || '',
+              sections: data.sections || {},
+              itemCount: data.item_count || 0,
+            },
+          },
+        })
+      );
+
+      button.textContent = 'Added';
+
+      window.setTimeout(() => {
+        if (button.isConnected) {
+          button.disabled = false;
+          button.textContent = originalText;
+        }
+      }, 1200);
+    } catch (error) {
+      console.error('Quick Select add error:', error);
+
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+});
 {% endjavascript %}
 
 {% schema %}

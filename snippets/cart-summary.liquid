@@ -271,7 +271,10 @@
     {{ 'content.checkout' | t }}
   </button>
 
-  {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
+  {% if drawer_context != 'drawer'
+  and additional_checkout_buttons
+  and settings.show_accelerated_checkout_buttons
+%}
     <div
       class="
         additional-checkout-buttons
