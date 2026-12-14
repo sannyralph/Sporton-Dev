@@ -40,9 +40,11 @@
   </nav>
 
   {%- comment -%} 2. Intro {%- endcomment -%}
-  <section class="sp-about__intro sp-about__wrap">
-    <div class="sp-about__intro-text">{{ s.intro_text }}</div>
-  </section>
+  {%- if s.intro_text != blank -%}
+    <section class="sp-about__intro sp-about__wrap">
+      <div class="sp-about__intro-text">{{ s.intro_text }}</div>
+    </section>
+  {%- endif -%}
 
   {%- comment -%} 3. Mission: text left, photos right {%- endcomment -%}
   <section class="sp-about__split" id="sp-mission" aria-labelledby="sp-mission-title">
@@ -160,6 +162,9 @@
 </div>
 
 {% stylesheet %}
+  /* The theme adds space above the first section of every page. The hero starts right under the header. */
+  #MainContent > .shopify-section.sp-about-section:first-child { padding-top: 0 !important; }
+
   .sp-about {
     --sp-ink: #111111;
     --sp-muted: #555555;
