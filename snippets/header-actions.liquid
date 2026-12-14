@@ -149,12 +149,13 @@
                 id="cart-drawer-header"
               >
                 <h2
-                  class="cart-drawer__heading h4"
-                  id="cart-drawer-heading"
-                >
-                  {{ 'content.cart_title' | t }}
-                  {% render 'cart-bubble' %}
-                </h2>
+                    class="cart-drawer__heading h4"
+                    id="cart-drawer-heading"
+                  >
+                    <span class="cart-drawer__success-icon" aria-hidden="true">✓</span>
+                    <span>Added to bag</span>
+                    {% render 'cart-bubble' %}
+                  </h2>
 
                 <button
                   ref="closeButton"
@@ -173,17 +174,175 @@
                 aria-label="{{ 'accessibility.cart' | t }}"
                 style="--header-height: 60px;"
               >
-                <scroll-hint
-                  class="cart-drawer__items"
-                >
-                  {% render 'cart-products', drawer_context: 'drawer' %}
-                </scroll-hint>
+                              <scroll-hint
+                            class="cart-drawer__items"
+                            >
+                            {% render 'cart-products', drawer_context: 'drawer' %}
+                                        </scroll-hint>
+                            <div class="cart-drawer__pre-set-total">
+                <span class="cart-drawer__pre-set-total-label">
+                  Price
+                </span>
 
+                <span class="cart-drawer__pre-set-total-value">
+                  {% if settings.currency_code_enabled_cart_total %}
+                    {{ cart.total_price | money_with_currency }}
+                  {% else %}
+                    {{ cart.total_price | money }}
+                  {% endif %}
+                </span>
+              </div>
+              {% assign complete_set_product_one = all_products['fitness-white-socks'] %}
+              {% assign complete_set_product_two = all_products['fitness-white-socks-3-in-1'] %}
+
+              {% assign complete_set_product_one_in_cart = false %}
+              {% assign complete_set_product_two_in_cart = false %}
+
+              {% for item in cart.items %}
+                {% if complete_set_product_one != blank and item.product_id == complete_set_product_one.id %}
+                  {% assign complete_set_product_one_in_cart = true %}
+                {% endif %}
+
+                {% if complete_set_product_two != blank and item.product_id == complete_set_product_two.id %}
+                  {% assign complete_set_product_two_in_cart = true %}
+                {% endif %}
+              {% endfor %}
+
+              {% assign has_complete_set_products = false %}
+
+              {% if complete_set_product_one != blank and complete_set_product_one_in_cart == false %}
+                {% assign has_complete_set_products = true %}
+              {% endif %}
+
+              {% if complete_set_product_two != blank and complete_set_product_two_in_cart == false %}
+                {% assign has_complete_set_products = true %}
+              {% endif %}
+
+              {% if has_complete_set_products %}
                 <div
-                  class="cart-drawer__summary"
+                  class="cart-drawer__complete-set"
+                  data-cart-complete-set
+                  aria-live="polite"
                 >
-                  {% render 'cart-summary' %}
+                  <h3 class="cart-drawer__complete-set-heading">
+                    Complete the set
+                  </h3>
+
+                  <div class="cart-drawer__complete-set-list">
+                    {% if complete_set_product_one != blank and complete_set_product_one_in_cart == false %}
+                      {% assign complete_set_variant_one = complete_set_product_one.selected_or_first_available_variant %}
+
+                      <div class="cart-drawer__complete-set-item">
+                        <a
+                          href="{{ complete_set_product_one.url }}"
+                          class="cart-drawer__complete-set-link"
+                          aria-label="{{ complete_set_product_one.title | escape }}"
+                        >
+                          {% if complete_set_product_one.featured_image %}
+                            {{
+                              complete_set_product_one.featured_image
+                              | image_url: width: 160
+                              | image_tag:
+                                class: 'cart-drawer__complete-set-image',
+                                loading: 'lazy',
+                                alt: complete_set_product_one.title,
+                                widths: '80, 120, 160'
+                            }}
+                          {% endif %}
+                        </a>
+
+                        <div class="cart-drawer__complete-set-info">
+                          <a
+                            href="{{ complete_set_product_one.url }}"
+                            class="cart-drawer__complete-set-title"
+                          >
+                            {{ complete_set_product_one.title }}
+                          </a>
+
+                          <span class="cart-drawer__complete-set-price">
+                            {{ complete_set_product_one.price | money }}
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          class="cart-drawer__complete-set-add"
+                          data-cart-complete-set-add
+                          data-product-id="{{ complete_set_product_one.id }}"
+                          data-variant-id="{{ complete_set_variant_one.id }}"
+                          aria-label="Add {{ complete_set_product_one.title | escape }} to bag"
+                          {% unless complete_set_variant_one.available %}disabled{% endunless %}
+                        >
+                          +
+                        </button>
+                      </div>
+                    {% endif %}
+
+                    {% if complete_set_product_two != blank and complete_set_product_two_in_cart == false %}
+                      {% assign complete_set_variant_two = complete_set_product_two.selected_or_first_available_variant %}
+
+                      <div class="cart-drawer__complete-set-item">
+                        <a
+                          href="{{ complete_set_product_two.url }}"
+                          class="cart-drawer__complete-set-link"
+                          aria-label="{{ complete_set_product_two.title | escape }}"
+                        >
+                          {% if complete_set_product_two.featured_image %}
+                            {{
+                              complete_set_product_two.featured_image
+                              | image_url: width: 160
+                              | image_tag:
+                                class: 'cart-drawer__complete-set-image',
+                                loading: 'lazy',
+                                alt: complete_set_product_two.title,
+                                widths: '80, 120, 160'
+                            }}
+                          {% endif %}
+                        </a>
+
+                        <div class="cart-drawer__complete-set-info">
+                          <a
+                            href="{{ complete_set_product_two.url }}"
+                            class="cart-drawer__complete-set-title"
+                          >
+                            {{ complete_set_product_two.title }}
+                          </a>
+
+                          <span class="cart-drawer__complete-set-price">
+                            {{ complete_set_product_two.price | money }}
+                          </span>
+                        </div>
+
+                        <button
+                          type="button"
+                          class="cart-drawer__complete-set-add"
+                          data-cart-complete-set-add
+                          data-product-id="{{ complete_set_product_two.id }}"
+                          data-variant-id="{{ complete_set_variant_two.id }}"
+                          aria-label="Add {{ complete_set_product_two.title | escape }} to bag"
+                          {% unless complete_set_variant_two.available %}disabled{% endunless %}
+                        >
+                          +
+                        </button>
+                      </div>
+                    {% endif %}
+                  </div>
                 </div>
+              {% endif %}
+
+                      <div
+                        class="cart-drawer__summary"
+                      >
+              {% render 'cart-summary', drawer_context: 'drawer' %}
+
+              <button
+                type="button"
+                class="cart-drawer__keep-shopping"
+                on:click="cart-drawer-component/close"
+              >
+                Keep shopping
+              </button>
+            </div>
               </scroll-hint>
             {%- endif -%}
           </cart-items-component>
@@ -666,4 +825,359 @@
       --cart-bubble-right: 4px;
     }
   }
+  .cart-drawer__success-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.cart-drawer__complete-set {
+  padding: var(--cart-drawer-padding);
+  background: var(--color-background);
+}
+
+.cart-drawer__complete-set[hidden] {
+  display: none;
+}
+
+.cart-drawer__complete-set-heading {
+  margin: 0 0 var(--gap-md);
+  font-size: var(--cart-font-size--md);
+  font-weight: 700;
+}
+
+.cart-drawer__complete-set-list {
+  display: grid;
+  gap: var(--gap-sm);
+}
+
+.cart-drawer__complete-set-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 2.25rem;
+  align-items: center;
+  gap: var(--gap-sm);
+  padding: var(--padding-xs);
+  background: rgb(var(--color-foreground-rgb) / 0.04);
+  border-radius: var(--style-border-radius-buttons-primary);
+}
+
+.cart-drawer__complete-set-image {
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: cover;
+  border-radius: var(--style-border-radius-inputs);
+}
+
+.cart-drawer__complete-set-info {
+  min-width: 0;
+}
+
+.cart-drawer__complete-set-title {
+  display: block;
+  overflow: hidden;
+  color: var(--color-foreground);
+  font-size: var(--cart-font-size--sm);
+  font-weight: 600;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cart-drawer__complete-set-price {
+  display: block;
+  margin-top: 2px;
+  color: rgb(var(--color-foreground-rgb) / 0.7);
+  font-size: var(--cart-font-size--sm);
+}
+
+.cart-drawer__complete-set-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-drawer__complete-set-add:hover {
+  opacity: 0.8;
+}
+
+.cart-drawer__complete-set-add:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.cart-drawer__keep-shopping {
+  width: 100%;
+  min-height: var(--button-size);
+  padding: var(--padding-sm) var(--padding-lg);
+  border: var(--style-border-width) solid var(--color-foreground);
+  border-radius: var(--style-border-radius-buttons-primary);
+  background: transparent;
+  color: var(--color-foreground);
+  font: inherit;
+  cursor: pointer;
+}
+
+.cart-drawer__keep-shopping:hover {
+  background: rgb(var(--color-foreground-rgb) / 0.06);
+}
+
+@media screen and (min-width: 750px) {
+  .cart-drawer__complete-set {
+    padding-inline: var(--cart-drawer-padding-desktop);
+  }
+}
+.cart-drawer__items {
+  padding-inline: 12px;
+}
+
+.cart-drawer__items .cart-items__table-row {
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    'media details price'
+    'media quantity price'
+    'media error error';
+  column-gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.cart-drawer__items .cart-items__media-container {
+  width: 3.5rem;
+  height: 3.5rem;
+  aspect-ratio: 1;
+}
+
+.cart-drawer__items .cart-items__details {
+  min-width: 0;
+}
+
+.cart-drawer__items .cart-items__details > * + * {
+  margin-block-start: 2px;
+}
+
+.cart-drawer__items .cart-items__details * {
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.cart-drawer__items .cart-items__title {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-foreground);
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cart-drawer__items .cart-items__variants {
+  color: rgb(var(--color-foreground-rgb) / 0.62);
+}
+
+.cart-drawer__items .cart-items__quantity {
+  margin-block-start: 4px;
+}
+
+.cart-drawer__items .cart-items__quantity .quantity-selector {
+  font-size: 10px;
+}
+
+.cart-drawer__items .cart-items__price {
+  min-width: 4.5rem;
+  font-size: 12px;
+}
+
+.cart-drawer__items .cart-items__price .compare-at-price {
+  font-size: 10px;
+}
+
+.cart-drawer__summary {
+  --cart-drawer-summary-padding: 12px;
+  gap: 12px;
+}
+
+.cart-drawer__summary .cart__summary-totals {
+  gap: 8px;
+}
+
+@container cart-items (min-width: 720px) {
+  .cart-drawer__items .cart-items__table-row {
+    grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'media details price'
+      'media quantity price'
+      'media error error';
+  }
+
+  .cart-drawer__items .cart-items__quantity,
+  .cart-drawer__items .cart-items__price {
+    grid-area: initial;
+  }
+}
+.cart-drawer .cart__summary-totals {
+  display: none;
+}
+
+.cart-drawer__pre-set-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-drawer__pre-set-total-label {
+  font-size: var(--cart-font-size--md);
+}
+
+.cart-drawer__pre-set-total-value {
+  font-size: var(--cart-font-size--lg);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cart-drawer__complete-set {
+  margin-bottom: 32px;
+}
+
+.cart-drawer__summary .cart-drawer__progress {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-drawer__summary .cart-drawer__progress-message {
+  margin-top: 12px;
+  font-size: var(--cart-font-size--sm);
+  line-height: 1.35;
+}
+@media screen and (max-width: 749px) {
+  .cart-drawer__summary {
+    position: static;
+    margin-top: 0;
+    mask-image: none;
+  }
+
+  .cart-drawer__content {
+    overflow-y: auto;
+    padding-bottom: 16px;
+  }
+
+  .cart-drawer__complete-set {
+    margin-top: 24px;
+    margin-bottom: 36px;
+  }
+}
+.cart-drawer__summary {
+  margin-top: 0 !important;
+  gap: 8px;
+}
+
+.cart-drawer__summary .cart-drawer__progress {
+  width: 100%;
+  margin: 0;
+  padding: 8px 0 4px;
+  border: 0;
+}
+
+.cart-drawer__summary .cart-drawer__progress-divider {
+  display: none;
+}
+
+.cart-drawer__summary .cart-drawer__progress-message {
+  margin-top: 8px;
+  line-height: 1.3;
+}
+
+.cart-drawer__summary .cart__ctas {
+  gap: 8px;
+  margin-top: 0;
+}
+
+.cart-drawer__complete-set {
+  margin-bottom: 24px;
+}
+
+@media screen and (max-width: 749px) {
+  .cart-drawer__summary {
+    position: static;
+    margin-top: 0 !important;
+    gap: 8px;
+    mask-image: none;
+  }
+
+  .cart-drawer__content {
+    padding-bottom: 12px;
+  }
+
+  .cart-drawer__complete-set {
+    margin-bottom: 24px;
+  }
+}
+
+.cart-drawer__pre-set-total {
+  border-top: none !important;
+}
+
+@media screen and (max-width: 749px) {
+  .cart-drawer__content {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding-bottom: 0;
+  }
+
+  .cart-drawer__complete-set {
+    margin-bottom: 48px;
+  }
+
+  .cart-drawer__summary {
+    position: static;
+    margin-top: auto !important;
+    gap: 8px;
+    padding-top: 0;
+    padding-bottom: 8px;
+    mask-image: none;
+  }
+
+  .cart-drawer__summary .cart-drawer__progress {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 8px;
+    padding-bottom: 4px;
+  }
+
+  .cart-drawer__summary .cart__ctas {
+    gap: 8px;
+    margin-top: 0;
+  }
+
+  .cart-drawer__keep-shopping {
+    margin-bottom: 0;
+  }
+}
 {% endstylesheet %}

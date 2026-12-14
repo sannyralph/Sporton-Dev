@@ -11,6 +11,34 @@
   "type": "footer",
   "name": "Footer",
   "sections": {
+    "clean_footer_ef8wcU": {
+      "type": "clean-footer",
+      "name": "Sporton clean footer",
+      "settings": {
+        "newsletter_heading": "Stay in the loop",
+        "newsletter_text": "Be the first to hear about new drops, community events and exclusive offers.",
+        "newsletter_button": "Subscribe",
+        "gift_card_heading": "Gift someone you love",
+        "gift_card_text": "Gift someone you love the chance to experience the best version of themselves through movement, confidence and staying fit.",
+        "gift_card_button": "BUY GIFT CARDS",
+        "gift_card_link": "shopify://products/digital-giftcard",
+        "about_menu": "footer-about",
+        "about_heading": "About Sporton",
+        "support_menu": "footer-support",
+        "support_heading": "Support",
+        "policy_menu": "footer",
+        "policy_heading": "Policies",
+        "legal_menu": "",
+        "copyright_text": "© 2026 Sporton OÜ. All rights reserved.",
+        "instagram_link": "https://www.instagram.com/sporton.active/",
+        "facebook_link": "https://www.facebook.com/profile.php?id=61584921905041&mibextid=wwXIfr&rdid=LA56tMaW8GhskPRa&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1C8kzrcdwA%2F%3Fmibextid%3DwwXIfr#",
+        "youtube_link": "",
+        "tiktok_link": "https://www.tiktok.com/@sporton.active?_r=1&_t=ZG-9AUx0mxOGA4",
+        "pinterest_link": "https://de.pinterest.com/sportonactive/?invite_code=5caed80fcc7b4408ae3e4d6a2c3aea85&sender=1146799630022443138",
+        "x_link": "",
+        "show_payment_icons": true
+      }
+    },
     "footer_m9NzUG": {
       "type": "footer",
       "blocks": {
@@ -275,6 +303,7 @@
     }
   },
   "order": [
+    "clean_footer_ef8wcU",
     "footer_m9NzUG",
     "footer_utilities_jLGE8U"
   ]

@@ -16,10 +16,10 @@
           "type": "text",
           "name": "t:names.heading",
           "settings": {
-            "text": "",
-            "width": "fit-content",
+            "text": "<h2>GIFTING SEASON</h2>",
+            "width": "100%",
             "max_width": "normal",
-            "alignment": "left",
+            "alignment": "center",
             "type_preset": "h2",
             "font": "var(--font-body--family)",
             "font_size": "1rem",
@@ -38,29 +38,57 @@
           },
           "blocks": {}
         },
+        "text_CBCERp": {
+          "type": "text",
+          "name": "t:names.text",
+          "settings": {
+            "text": "<p>GIFT SOMEONE YOU LOVE</p>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "rte",
+            "font": "var(--font-body--family)",
+            "font_size": "1rem",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "var(--color-foreground)",
+            "background": true,
+            "background_color": "rgba(0,0,0,0)",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "button_H9gpTf": {
           "type": "button",
           "name": "t:names.button",
           "settings": {
-            "label": "MOVE IN CAICOS",
-            "link": "shopify://collections/caicos-capsule",
+            "label": "GIFT NOW",
+            "link": "https://sporton.store/products/digital-giftcard",
             "open_in_new_tab": false,
-            "style_class": "button-secondary",
+            "style_class": "button",
             "width": "fit-content",
             "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
+            "width_mobile": "custom",
+            "custom_width_mobile": 35
           },
           "blocks": {}
         }
       },
       "block_order": [
         "text_YLPk4p",
+        "text_CBCERp",
         "button_H9gpTf"
       ],
       "name": "t:names.hero",
       "settings": {
-        "media_type_1": "video",
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/2B561406-D614-4149-AFD3-63E461F68750.png",
         "video_1": "shopify://files/videos/header.mp4",
         "media_type_2": "image",
         "stack_media_on_mobile": false,
@@ -75,16 +103,16 @@
         "vertical_alignment": "flex-end",
         "align_baseline": true,
         "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-start",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
+        "vertical_alignment_flex_direction_column": "flex-end",
+        "gap": 0,
+        "section_width": "full-width",
+        "section_height": "large",
         "section_height_custom": 50,
         "color_scheme": "scheme-6",
         "toggle_overlay": true,
         "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
         "blurred_reflection": false,
         "reflection_opacity": 75,
         "padding-block-start": 100,
@@ -286,6 +314,17 @@
         "padding-block-end": 48
       }
     },
+    "custom_product_slider_UpWQra": {
+      "type": "custom-product-slider",
+      "name": "Product Slider",
+      "settings": {
+        "heading": "bestseller",
+        "subheading": "Recommendations for you.",
+        "view_all_text": "View All",
+        "collection": "product-of-the-month",
+        "products_to_show": 4
+      }
+    },
     "gp_shopify_original_section_600515861823881877": {
       "type": "gp-section-600515861823881877",
       "settings": {
@@ -304,17 +343,6 @@
         "ggqMi2UiuPJ_background_mobile_videoHtml5": "https://media.w3.org/2010/05/sintel/trailer.mp4",
         "ggMZSwYjSUx_text": "FOR THOSE WHO <br>DESIRE TO BE BETTER ",
         "ggIKkKXe4ED_label": "<p>START HERE</p>"
-      }
-    },
-    "custom_product_slider_bQz8QP": {
-      "type": "custom-product-slider",
-      "name": "Product Slider",
-      "settings": {
-        "heading": "CAICOS Arrivals",
-        "subheading": "Discover the latest styles",
-        "view_all_text": "View All",
-        "collection": "caicos-capsule",
-        "products_to_show": 4
       }
     },
     "dual_image_hero_FpkCJd": {
@@ -348,6 +376,17 @@
         "subheading": "New season. Same motivation.",
         "button_label": "SHOP NOW",
         "content_position": "left"
+      }
+    },
+    "custom_product_slider_bQz8QP": {
+      "type": "custom-product-slider",
+      "name": "Product Slider",
+      "settings": {
+        "heading": "CAICOS Arrivals",
+        "subheading": "Discover the latest styles",
+        "view_all_text": "View All",
+        "collection": "caicos-capsule",
+        "products_to_show": 4
       }
     },
     "gp_shopify_original_section_600648752440541771": {
@@ -745,6 +784,7 @@
     },
     "gp_shopify_original_global_section_602851221115503244-3": {
       "type": "gp-global-section-602851221115503244",
+      "disabled": true,
       "settings": {
         "section_preload": "false",
         "checksum": "",
@@ -781,10 +821,11 @@
   "order": [
     "hero_jVaWmY",
     "product_list_fa6P9H",
+    "custom_product_slider_UpWQra",
     "gp_shopify_original_section_600515861823881877",
     "gp_shopify_original_section_604253741578715823",
-    "custom_product_slider_bQz8QP",
     "dual_image_hero_FpkCJd",
+    "custom_product_slider_bQz8QP",
     "gp_shopify_original_section_600648752440541771",
     "gp_shopify_original_section_600655086191903307",
     "gender_shop_grid_jDnQKe",

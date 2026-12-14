@@ -134,15 +134,15 @@ function updateCartPageProgress() {
       const message = document.getElementById('cart-progress-message');
       if (!bar || !label || !message) return;
 
-      const FREE_SHIPPING_THRESHOLD = 80;
+      const FREE_SHIPPING_THRESHOLD = 60;
       const subtotal = cart.total_price / 100;
       let progress, msg;
       if (subtotal < FREE_SHIPPING_THRESHOLD) {
         progress = Math.min((subtotal / FREE_SHIPPING_THRESHOLD) * 100, 100);
-        msg = `Just €${(FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} more for free delivery + daily hydration kit!`;
+        msg = `JUST €${(this.#FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2)} MORE FOR FREE DELIVERY + 2 FREE GIFTS.`;
       } else {
         progress = 100;
-        msg = "Congratulations! You've unlocked a daily hydration kit, plus free delivery on this order.";
+        msg = "CONGRATS, YOU'VE UNLOCKED FREE SHIPPING & 2 FREE GIFTS!!!";
       }
       bar.style.width = `${progress}%`;
       label.textContent = `€${FREE_SHIPPING_THRESHOLD.toFixed(2)}`;
